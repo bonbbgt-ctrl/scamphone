@@ -28,17 +28,17 @@ export function PhoneSearch({ defaultValue = "" }: { defaultValue?: string }) {
       toast.error("Không đọc được bộ nhớ tạm. Hãy dán thủ công.");
     }
   }
-  const chip = "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 text-sm font-semibold transition active:scale-95";
+  const chip = "inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 text-sm font-bold text-white transition active:scale-95 sm:text-base";
   return (
     <div>
       <form onSubmit={(e) => { e.preventDefault(); go(value); }} role="search"
-        className="flex items-center gap-2 rounded-2xl bg-white p-1.5 text-neutral-900">
-        <span className="pl-3 text-neutral-500">+84</span>
+        className="flex min-h-[68px] items-center gap-1.5 rounded-[25px] border-[5px] border-white/15 bg-white p-1.5 text-neutral-900 shadow-sm sm:min-h-[78px]">
+        <span className="border-r border-neutral-200 px-2 text-base text-neutral-500 sm:px-3 sm:text-lg">+84</span>
         <input value={value} onChange={(e) => setValue(e.target.value)} inputMode="tel" autoComplete="off"
           placeholder="Nhập số cần tra" aria-label="Số điện thoại cần tra"
-          className="min-h-12 min-w-0 flex-1 bg-transparent text-lg outline-none placeholder:text-neutral-400" />
-        <button className="flex min-h-12 items-center gap-2 rounded-xl bg-neutral-950 px-5 font-bold text-white transition active:scale-95">
-          <Search className="size-5" /><span className="hidden sm:inline">Kiểm tra</span><span className="sm:hidden">Tra</span>
+          className="min-h-12 min-w-0 flex-1 bg-transparent px-1 text-base outline-none placeholder:text-neutral-500 sm:text-lg" />
+        <button className="flex min-h-12 shrink-0 items-center gap-2 rounded-[19px] bg-[#071f1b] px-4 font-bold text-white transition active:scale-95 sm:min-h-14 sm:px-7">
+          <Search className="size-5" /><span>Kiểm tra</span>
         </button>
       </form>
       <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
