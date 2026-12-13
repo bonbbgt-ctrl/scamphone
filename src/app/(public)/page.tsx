@@ -1,5 +1,3 @@
-"use client";
-
 import { ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { PhoneSearch } from "@/components/features/check/phone-search";
