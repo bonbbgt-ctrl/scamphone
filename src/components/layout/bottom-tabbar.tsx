@@ -23,8 +23,8 @@ export function BottomTabbar({ className }: { className?: string }) {
     );
   };
   return (
-    <nav aria-label="Điều hướng chính" className={cn("fixed inset-x-0 bottom-0 z-30", className)}>
-      <div className="mx-auto grid max-w-[480px] grid-cols-5 items-end rounded-t-[22px] border-t bg-surface/90 px-2 pb-[calc(6px+env(safe-area-inset-bottom,0px))] pt-1.5 backdrop-blur">
+    <nav aria-label="Điều hướng chính" className={cn("pointer-events-none fixed inset-x-0 bottom-0 z-30 px-3 pb-[calc(9px+env(safe-area-inset-bottom,0px))]", className)}>
+      <div className="pointer-events-auto mx-auto grid h-[68px] max-w-[456px] grid-cols-5 items-center rounded-[24px] border border-border/80 bg-surface/90 px-2 shadow-[0_10px_30px_rgba(10,40,35,.14)] backdrop-blur-xl">
         {left.map(tab)}
         <Link href="/report" aria-label="Báo cáo số lừa đảo"
           className="mx-auto -mt-7 grid size-16 place-items-center rounded-full bg-danger text-white shadow-luxe ring-4 ring-background transition active:scale-95">
