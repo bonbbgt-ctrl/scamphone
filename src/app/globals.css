@@ -35,3 +35,28 @@
     *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   }
 }
+
+
+/* CheckSo sample redesign — shared visual language */
+:root {
+  --radius: 1.25rem;
+  color-scheme: light;
+}
+html { background: hsl(var(--background)); }
+body {
+  min-height: 100vh;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: hsl(var(--brand) / .18); }
+button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid hsl(var(--brand)); outline-offset: 3px; }
+main { min-width: 0; }
+main > * { animation: checkso-enter .24s ease both; }
+@keyframes checkso-enter { from { opacity: .65; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  main > * { animation: none !important; }
+}
