@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Activity, ArrowRight, ClipboardCheck, Flag, Phone, ShieldCheck, Users } from "lucide-react";
 import { BarChart } from "@/components/features/admin/bar-chart";
 import { StatCard } from "@/components/features/admin/stat-card";
-import { PageHeader } from "@/components/layout/page-header";
 import { createClient } from "@/lib/supabase/server";
 import type { Dashboard } from "@/types/domain";
 
