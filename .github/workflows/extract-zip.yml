@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - "CheckSo.zip"
+      - "checkso-web-deploy-ready.zip"
+      - ".github/workflows/extract-zip.yml"
   workflow_dispatch:
 
 permissions:
@@ -23,15 +25,22 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test -f CheckSo.zip
-          if unzip -Z1 CheckSo.zip | grep -Eq '(^/|(^|/)\.\.(/|$))'; then
+          if [ -f CheckSo.zip ]; then
+            ARCHIVE="CheckSo.zip"
+          elif [ -f checkso-web-deploy-ready.zip ]; then
+            ARCHIVE="checkso-web-deploy-ready.zip"
+          else
+            echo "No supported ZIP archive found."
+            exit 1
+          fi
+          if unzip -Z1 "$ARCHIVE" | grep -Eq '(^/|(^|/)\.\.(/|$))'; then
             echo "Unsafe path found in ZIP."
             exit 1
           fi
           mkdir -p /tmp/checkso-extract
-          unzip -oq CheckSo.zip -d /tmp/checkso-extract
+          unzip -oq "$ARCHIVE" -d /tmp/checkso-extract
           rsync -a /tmp/checkso-extract/ ./
-          rm -f CheckSo.zip
+          rm -f CheckSo.zip checkso-web-deploy-ready.zip
 
       - name: Commit extracted project at root
         run: |
