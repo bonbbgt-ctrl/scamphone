@@ -1,0 +1,40 @@
+name: Extract CheckSo ZIP
+
+on:
+  push:
+    paths:
+      - ".github/workflows/extract-zip.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract ZIP
+        run: |
+          test -f CheckSo.zip
+          mkdir -p source
+          unzip -o CheckSo.zip -d source
+          echo "Extracted files:"
+          find source -maxdepth 3 -type f | head -100
+
+      - name: Commit extracted source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add source/
+          if git diff --cached --quiet; then
+            echo "No extracted changes to commit."
+          else
+            git commit -m "Extract CheckSo.zip into source/"
+            git push origin main
+          fi
