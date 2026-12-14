@@ -22,6 +22,45 @@ jobs:
           node-version: 24
       - name: Check Worker JavaScript syntax
         run: node --check src/index.js
+      - name: Check inline JavaScript in the app and admin pages
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import re
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.parts=[]
+                  self.current=None
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower()=="script":
+                      attrs=dict(attrs)
+                      if "src" not in attrs and (not attrs.get("type") or "javascript" in attrs.get("type","")):
+                          self.current=[]
+              def handle_data(self, data):
+                  if self.current is not None:
+                      self.current.append(data)
+              def handle_endtag(self, tag):
+                  if tag.lower()=="script" and self.current is not None:
+                      self.parts.append("".join(self.current))
+                      self.current=None
+          out=Path("/tmp/checkso-inline")
+          out.mkdir(exist_ok=True)
+          count=0
+          for name in ("app.html","admin.html"):
+              parser=Scripts()
+              parser.feed(Path(name).read_text())
+              for code in parser.parts:
+                  if not code.strip():
+                      continue
+                  count+=1
+                  (out/f"{count}.js").write_text(code)
+          print(f"Extracted {count} inline JavaScript blocks.")
+          PY
+          for file in /tmp/checkso-inline/*.js; do
+            node --check "$file"
+          done
       - name: Validate D1 migration SQL
         run: |
           python3 - <<'PY'
