@@ -17,5 +17,13 @@
       "/admin",
       "/api/*"
     ]
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "scamphone-db",
+      "database_id": "65efff7a-51d3-49a2-b2ee-117117fd0c77",
+      "migrations_dir": "migrations"
+    }
+  ]
 }
