@@ -2,7 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "scamphone",
   "main": "src/index.js",
-  "compatibility_date": "2026-12-15",
+  "compatibility_date": "2026-12-14",
   "account_id": "d1c4b3aa4cd279dc1800ac7d9fe55c83",
   "workers_dev": true,
   "preview_urls": false,
