@@ -1,12 +1,21 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "scamphone",
+  "main": "src/index.js",
   "compatibility_date": "2026-12-15",
+  "account_id": "d1c4b3aa4cd279dc1800ac7d9fe55c83",
   "workers_dev": true,
   "preview_urls": false,
   "assets": {
     "directory": ".",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": [
+      "/",
+      "/app",
+      "/admin",
+      "/api/*"
+    ]
   }
 }
