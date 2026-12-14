@@ -2,7 +2,7 @@
   "name": "CheckSố – kiểm tra số lừa đảo",
   "short_name": "CheckSố",
   "lang": "vi",
-  "start_url": "index.html",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#0a1412",
   "theme_color": "#0b6e5f",
