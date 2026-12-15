@@ -2999,11 +2999,10 @@ svg.tc{display:block;width:100%;height:auto;overflow:visible}
 .policy-device b{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:750}
 .policy-device b svg{width:16px;height:16px;flex:none;color:var(--brand)}
 .policy-device p{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.65}
-.policy-device button,.policy-next button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:0;border:1px solid var(--line);border-radius:11px;background:var(--surface);font:inherit;font-size:12px;font-weight:750;line-height:1.4}
-.policy-device button{flex:none;min-height:38px;padding:8px 12px;border-color:color-mix(in srgb,var(--danger) 22%,var(--line));background:color-mix(in srgb,var(--danger) 5%,var(--surface));color:var(--danger)}
+.policy-device button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:38px;flex:none;padding:8px 12px;border:1px solid color-mix(in srgb,var(--danger) 22%,var(--line));border-radius:11px;background:color-mix(in srgb,var(--danger) 5%,var(--surface));color:var(--danger);font:inherit;font-size:12px;font-weight:750;line-height:1.4}
 .policy-device button svg{width:15px;height:15px;flex:none}
 .policy-next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 4px}
-.policy-next button{min-height:44px;padding:9px 12px;border-color:color-mix(in srgb,var(--brand) 18%,var(--line));background:var(--surface);color:var(--fg);text-align:center}
+.policy-next button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:44px;padding:9px 12px;border:1px solid color-mix(in srgb,var(--brand) 18%,var(--line));border-radius:11px;background:var(--surface);color:var(--fg);font:inherit;font-size:12px;font-weight:750;line-height:1.4;text-align:center}
 .policy-next button svg{width:16px;height:16px;flex:none;color:var(--brand)}
 .policy-next button:active,.policy-device button:active{transform:scale(.98)}
 .policy-next button:focus-visible,.policy-device button:focus-visible,.policy-sources>summary:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 32%,transparent);outline-offset:3px}
@@ -3093,17 +3092,15 @@ svg.tc{display:block;width:100%;height:auto;overflow:visible}
 .lw-point-marker{display:grid;place-items:center;flex:none;width:28px;height:28px;border:1px solid color-mix(in srgb,var(--brand) 14%,var(--line));border-radius:9px;background:var(--brand-soft);color:var(--brand)}
 .lw-point-marker svg{width:14px;height:14px}
 .lw-point-text{min-width:0;color:var(--fg);font-size:13px;line-height:1.68}
-.view:has(.lw-dh) .lw-tier{display:grid;grid-template-columns:minmax(0,1fr);gap:11px;min-width:0;margin:0;padding:15px 15px 15px 17px;border:1px solid color-mix(in srgb,var(--tc) 17%,var(--line));border-radius:15px;background:linear-gradient(145deg,color-mix(in srgb,var(--tc) 4%,var(--surface)),var(--surface) 70%);box-shadow:0 5px 15px -14px var(--tc)}
+.view:has(.lw-dh) .lw-tier{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:11px;min-width:0;margin:0;padding:15px 15px 15px 17px;border:1px solid color-mix(in srgb,var(--tc) 17%,var(--line));border-radius:15px;background:linear-gradient(145deg,color-mix(in srgb,var(--tc) 4%,var(--surface)),var(--surface) 70%);box-shadow:0 5px 15px -14px var(--tc)}
 .view:has(.lw-dh) .lw-tier::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 4px 4px 0;background:var(--tc)}
-.view:has(.lw-dh) .lw-tier{position:relative}
 .lw-tier-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
 .view:has(.lw-dh) .lw-kb{display:inline-flex;align-items:center;gap:6px;width:max-content;max-width:100%;padding:6px 9px;border:1px solid color-mix(in srgb,var(--tc) 20%,var(--line));border-radius:9px;background:color-mix(in srgb,var(--tc) 10%,var(--surface));color:var(--tc);font-size:10px;font-weight:850;letter-spacing:.045em;line-height:1.25}
 .lw-kb svg{width:13px;height:13px;flex:none}
 .lw-tier-index{color:var(--muted);font-size:9.5px;font-weight:750;letter-spacing:.07em;font-variant-numeric:tabular-nums}
 .lw-tier-main{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:10px;min-width:0}
-.lw-tier-punishment,.lw-tier-condition{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;padding:12px 13px;border:1px solid var(--line);border-radius:12px}
-.lw-tier-punishment{border-color:color-mix(in srgb,var(--tc) 22%,var(--line));background:color-mix(in srgb,var(--tc) 8%,var(--surface))}
-.lw-tier-condition{background:var(--surface-2)}
+.lw-tier-punishment{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;padding:12px 13px;border:1px solid color-mix(in srgb,var(--tc) 22%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--tc) 8%,var(--surface))}
+.lw-tier-condition{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
 .lw-tier-label{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:9px;font-weight:850;letter-spacing:.065em;line-height:1.35}
 .lw-tier-label svg{width:13px;height:13px;flex:none;color:var(--tc)}
 .view:has(.lw-dh) .lw-tier-punishment p{margin:0;color:var(--tc);font-size:15px;font-weight:850;line-height:1.5;letter-spacing:-.015em;overflow-wrap:anywhere}
@@ -3140,7 +3137,7 @@ svg.tc{display:block;width:100%;height:auto;overflow:visible}
 @media(hover:hover) and (pointer:fine){
  .policy-section:hover{border-color:color-mix(in srgb,var(--brand) 20%,var(--line));box-shadow:0 9px 24px -19px rgba(15,23,42,.5)}
  .law-home-chip:hover,.policy-next button:hover,.policy-device button:hover,.view:has(.lw-dh) .lw-rel button:hover{transform:translateY(-1px);border-color:var(--brand);box-shadow:0 7px 16px -12px var(--brand)}
- .law-home-chip:hover{background:color-mix(in srgb,var(--brand) 5%,var(--surface))}
+ .law-home-chip:hover{transform:translateY(-1px);border-color:var(--brand);box-shadow:0 7px 16px -12px var(--brand);background:color-mix(in srgb,var(--brand) 5%,var(--surface))}
  .law-home-list .lw-li:hover{background:color-mix(in srgb,var(--brand) 3%,var(--surface))}
  .lw-source:hover{transform:translateY(-1px);border-color:var(--brand);background:color-mix(in srgb,var(--brand) 4%,var(--surface));box-shadow:0 7px 16px -12px var(--brand)}
 }
