@@ -2907,6 +2907,42 @@ svg.tc{display:block;width:100%;height:auto;overflow:visible}
 .lw-top-btn{flex:none;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-weight:700;font-size:calc(12px*var(--fs,1))}
 .lw-top-btn svg{width:14px;height:14px;color:var(--brand)}
 
+
+/* Compact app-style layout: legal landing page only */
+.law-home-head{padding:5px 0 2px}
+.law-home-kicker{display:flex;align-items:center;gap:7px;color:var(--brand);font-size:10px;font-weight:850;letter-spacing:.09em}
+.law-home-kicker svg{width:15px;height:15px}
+.law-home-head h1{margin:8px 0 4px;font-size:clamp(21px,3vw,27px);line-height:1.2;letter-spacing:-.035em;font-weight:850}
+.law-home-head p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.law-home-quick{margin-top:15px}
+.law-home-label{margin-bottom:8px;font-size:12px;font-weight:800;color:var(--fg)}
+.law-home-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.law-home-chip{min-width:0;min-height:43px;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);text-align:left;font:inherit}
+.law-home-chip>svg:first-child{width:16px;height:16px;flex:none;color:var(--brand)}
+.law-home-chip span{min-width:0;flex:1;font-size:11.5px;line-height:1.3;font-weight:700}
+.law-home-chip .law-home-arrow{width:13px;height:13px;flex:none;color:var(--muted)}
+.law-home-section{margin-top:20px}
+.law-home-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.law-home-section-head h2{margin:0;font-size:15px;font-weight:850;letter-spacing:-.02em}
+.law-home-section-head p{margin:3px 0 0;color:var(--muted);font-size:11.5px;line-height:1.4}
+.law-home-section-head>span{flex:none;padding:4px 8px;border-radius:99px;background:var(--surface-2);color:var(--muted);font-size:10px;font-weight:750}
+.law-home-list{overflow:hidden;padding:0 13px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
+.law-home-list .lw-li{min-height:66px;padding:10px 0}
+.law-home-list .lw-li+.lw-li{border-top:1px solid var(--line)}
+.law-home-list .lw-bd{width:38px;height:38px;border-radius:11px}
+.law-home-list .lw-t>b{font-size:12.5px;line-height:1.35}
+.law-home-list .lw-mx{font-size:10.5px}
+.law-home-sources{margin-top:12px;border:1px solid var(--line);border-radius:13px;background:var(--surface);overflow:hidden}
+.law-home-sources>summary{min-height:46px;display:flex;align-items:center;gap:9px;padding:0 13px;list-style:none;cursor:pointer;font-size:12px;font-weight:800}
+.law-home-sources>summary::-webkit-details-marker{display:none}
+.law-home-sources>summary>svg:first-child{width:16px;height:16px;color:var(--brand)}
+.law-home-sources>summary>span{flex:1}
+.law-home-sources>summary>svg:last-child{width:15px;height:15px;color:var(--muted);transition:transform .2s}
+.law-home-sources[open]>summary>svg:last-child{transform:rotate(180deg)}
+.law-home-source-list{display:grid;gap:0;padding:0 12px 10px;border-top:1px solid var(--line)}
+.law-home-source-list .lw-li{border-bottom:1px solid var(--line)}
+.law-home-note{margin:10px 0 2px;color:var(--muted);font-size:10.5px;line-height:1.5}
+@media(max-width:380px){.law-home-chips{grid-template-columns:1fr}.law-home-chip{min-height:40px}}
 /* Trang Pháp luật */
 .lw-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .lw-stats div{padding:11px 8px;border-radius:16px;background:var(--surface);border:1px solid var(--line);text-align:center}
@@ -3337,26 +3373,20 @@ views.tips=function(){
 views.law=function(){
   var hs=LAWS.filter(function(l){return l.kind==='hs'}),vb=LAWS.filter(function(l){return l.kind==='vb'});
   return backBtn()
-   +pg('scale','Pháp luật về lừa đảo','Tra cứu quy định liên quan và mức xử lý theo từng hành vi.',1,[])
-   +'<section class="lw-reading-note"><i data-lucide="info"></i><span>Thông tin tham khảo, không phải kết luận một cá nhân phạm tội. Việc áp dụng điều luật phụ thuộc hành vi, chứng cứ và kết luận của cơ quan có thẩm quyền.</span></section>'
-   +'<a class="lw-sos" href="tel:113"><span class="lw-si"><i data-lucide="siren"></i></span><span><b>Cần hỗ trợ khẩn cấp?</b><span class="s">Gọi 113; nếu đã chuyển tiền, liên hệ ngân hàng ngay.</span></span><span class="lw-go">Gọi 113</span></a>'
-   +'<div class="lw-h"><h2><i data-lucide="scan-search"></i> Tra cứu theo hành vi</h2><span>Chọn tình huống</span></div>'
-   +'<section class="lw-action-panel"><div class="lw-action-grid">'+QUICK.map(function(q){return '<button type="button" class="lw-action" data-law="'+q[3]+'"><span class="lw-action-ic"><i data-lucide="'+q[0]+'"></i></span><span><b>'+q[1]+'</b><small>Điều '+(law(q[3])?law(q[3]).no:'liên quan')+'</small></span><i class="lw-action-arr" data-lucide="chevron-right"></i></button>'}).join('')+'</div></section>'
-   +'<div class="lw-h"><h2><i data-lucide="gavel"></i> Bộ luật Hình sự</h2><span>'+hs.length+' điều luật</span></div><section class="card lw-grp">'+hs.map(liRow).join('')+'</section>'
-   +'<details class="lw-index lw-law-sources"><summary><i data-lucide="book-open-check"></i><span>Văn bản pháp luật gốc và văn bản liên quan</span><small>'+vb.length+' văn bản + nguồn đối chiếu</small></summary><div class="lw-law-source-list">'
+   +'<header class="law-home-head"><div class="law-home-kicker"><i data-lucide="scale"></i> CẨM NANG PHÁP LUẬT</div><h1>Pháp luật về lừa đảo</h1><p>Tra cứu hành vi vi phạm và mức xử lý theo quy định hiện hành.</p></header>'
+   +'<section class="law-home-quick"><div class="law-home-label">Tra cứu nhanh</div><div class="law-home-chips">'+QUICK.map(function(q){return '<button type="button" class="law-home-chip" data-law="'+q[3]+'"><i data-lucide="'+q[0]+'"></i><span>'+q[1].split(',')[0].split(' để ')[0]+'</span><i class="law-home-arrow" data-lucide="chevron-right"></i></button>'}).join('')+'</div></section>'
+   +'<section class="law-home-section"><div class="law-home-section-head"><div><h2>Điều luật liên quan</h2><p>Chọn một điều để xem hành vi và khung hình phạt.</p></div><span>'+hs.length+' mục</span></div><div class="law-home-list">'+hs.map(liRow).join('')+'</div></section>'
+   +'<details class="law-home-sources"><summary><i data-lucide="book-open"></i><span>Văn bản và căn cứ pháp lý</span><i data-lucide="chevron-down"></i></summary><div class="law-home-source-list">'
    +vb.map(liRow).join('')
    +lawSourceCard('135','Văn bản hợp nhất 135/VBHN-VPQH năm 2025 – Bộ luật Hình sự','Bản hợp nhất do Văn phòng Quốc hội công bố trên Công báo','https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/9/46165/58894-1-20251357-1358135-vbhn-vpqh.pdf','Văn phòng Quốc hội')
    +lawSourceCard('86','Luật 86/2025/QH15 sửa đổi, bổ sung Bộ luật Hình sự','Hiệu lực 01/07/2025','https://vanban.chinhphu.vn/?docid=214583&pageid=27160','Quốc hội')
-   +lawSourceCard('340','Nghị định 340/2025/NĐ-CP','Xử phạt hành chính trong lĩnh vực tiền tệ và ngân hàng · hiệu lực 09/02/2026','https://vanban.chinhphu.vn/?classid=1&docid=216349&orggroupid=2&pageid=27160','Chính phủ')
+   +lawSourceCard('340','Nghị định 340/2025/NĐ-CP','Xử phạt hành chính trong lĩnh vực tiền tệ và ngân hàng','https://vanban.chinhphu.vn/?classid=1&docid=216349&orggroupid=2&pageid=27160','Chính phủ')
    +lawSourceCard('91','Luật 91/2025/QH15 về bảo vệ dữ liệu cá nhân','Hiệu lực 01/01/2026','https://vanban.chinhphu.vn/?docid=214590&pageid=27160','Quốc hội')
    +lawSourceCard('356','Nghị định 356/2025/NĐ-CP hướng dẫn Luật Bảo vệ dữ liệu cá nhân','Hiệu lực 01/01/2026','https://vanban.chinhphu.vn/?docid=216387&pageid=27160','Chính phủ')
-   +lawSourceCard('330','Nghị định 330/2026/NĐ-CP','Xử phạt trong lĩnh vực an ninh mạng và bảo vệ dữ liệu cá nhân · hiệu lực 19/08/2026','https://vanban.chinhphu.vn/?classid=1&docid=219266&pageid=27160&typegroupid=4','Chính phủ')
-   +lawSourceCard('363','Nghị định 363/2026/NĐ-CP','Xử phạt vi phạm hành chính trong lĩnh vực dữ liệu · hiệu lực 11/11/2026','https://vanban.chinhphu.vn/?classid=0&docid=219598&pageid=27160','Chính phủ')
+   +lawSourceCard('330','Nghị định 330/2026/NĐ-CP','Xử phạt trong lĩnh vực an ninh mạng và bảo vệ dữ liệu cá nhân','https://vanban.chinhphu.vn/?classid=1&docid=219266&pageid=27160&typegroupid=4','Chính phủ')
+   +lawSourceCard('363','Nghị định 363/2026/NĐ-CP','Xử phạt vi phạm hành chính trong lĩnh vực dữ liệu','https://vanban.chinhphu.vn/?classid=0&docid=219598&pageid=27160','Chính phủ')
    +lawSourceCard('54','Nghị quyết 54/2026/QH16','Quy định chuyển tiếp và mốc áp dụng Bộ luật Hình sự 2026','https://vanban.chinhphu.vn/?classid=1&docid=220518&orggroupid=1&pageid=27160','Quốc hội')
-   +'</div></details>'
-   +'<section class="lw-reading-note"><i data-lucide="calendar-clock"></i><span><b>Lưu ý hiệu lực:</b> tại ngày 15/12/2026, Bộ luật Hình sự 2015 (đã sửa đổi, bổ sung) tiếp tục áp dụng với hành vi trước 01/03/2027. Bộ luật 36/2026/QH16 áp dụng từ mốc này; quy định có lợi được xử lý theo Nghị quyết 54/2026/QH16.</span></section>'
-   +'<div class="lw-policy-links"><button class="btn btn-ghost" type="button" data-go="tips"><i data-lucide="lightbulb"></i>Mẹo phòng tránh</button><button class="btn btn-ghost" type="button" data-go="terms"><i data-lucide="file-text"></i>Điều khoản</button><button class="btn btn-ghost" type="button" data-go="privacy"><i data-lucide="shield-check"></i>Bảo mật</button></div>'
-   +'<p class="lw-law-disclaimer">Nội dung được tổng hợp để tham khảo; cần đối chiếu văn bản gốc và tình tiết cụ thể trước khi áp dụng.</p>';
+   +'</div></details><p class="law-home-note">Thông tin tham khảo, không thay thế văn bản gốc hoặc kết luận của cơ quan có thẩm quyền. Bộ luật Hình sự 2026 áp dụng từ 01/03/2027 theo Nghị quyết 54/2026/QH16.</p>';
 };
 views.lawDetail=function(){
   var l=law(state.lawId);if(!l)return views.law();
