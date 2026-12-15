@@ -1026,6 +1026,7 @@ const views = {
       <button class="btn act-quiet" data-share="${r.phone}" style="width:100%;margin-top:8px"><i data-lucide="share-2"></i>Chia sẻ thẻ cảnh báo</button>
     </div>
     ${catBlock(r)}
+    ${reportDetailBlock(r)}
     ${cmtBlock(r)}`;
   },
   loading(){return `<section class="card" style="display:flex;flex-direction:column;gap:12px;align-items:center;padding:28px 16px">
@@ -1271,6 +1272,12 @@ function cmItem(c){const [name,loc]=c.u.split(',').map(x=>x.trim()),id=esc(c.id)
 function cmList(r){const all=cmAll(r),show=cmUi.all?all:all.slice(0,CM_SHOW);
   if(!all.length)return `<div class="cm-empty"><span class="ic"><i data-lucide="messages-square"></i></span><b>Chưa có bình luận nào</b>Bạn là người đầu tiên chia sẻ, mọi người sẽ cảnh giác hơn.</div>`;
   return `<div class="cm-list">${show.map(cmItem).join('')}</div>`+(all.length>CM_SHOW?`<button class="cm-more" data-cm="more">${cmUi.all?'Thu gọn':'Xem thêm '+(all.length-CM_SHOW)+' bình luận'}<i data-lucide="${cmUi.all?'chevron-up':'chevron-down'}"></i></button>`:'')}
+function reportDetailBlock(r){
+  const list=Array.isArray(r.reportsList)?r.reportsList:[];
+  if(!list.length)return '';
+  return `<section class="card"><div class="sec-h"><h2>Nội dung báo cáo đã duyệt</h2><span class="muted mini">${list.length} báo cáo</span></div>
+  <div class="list">${list.map(x=>{const c=CATS[x.category]||CATS.other,dt=x.created_at?new Date(x.created_at).toLocaleDateString('vi-VN'):'';return `<article class="row" style="align-items:flex-start"><span class="cic" style="--c:var(--danger)"><i data-lucide="${c.icon}"></i></span><div class="t" style="min-width:0;white-space:normal"><div class="n">${esc(c.label)} <span class="pill safe">Đã duyệt</span></div><div class="s" style="white-space:normal;overflow-wrap:anywhere">${esc(x.content||'Không có nội dung')}</div><div class="s">${dt}${x.channel?' · '+esc(x.channel):''}${x.evidence_count?' · '+x.evidence_count+' ảnh minh chứng':''}</div></div></article>`}).join('')}</div></section>`;
+}
 function cmtBlock(r){cmUi.sort='new';cmUi.all=false;const n=cmAll(r).length;
   const chips=Object.entries(CATS).map(([k,v])=>`<button type="button" class="cm-chip" style="--c:${CM_TONE[k]}" data-cm="cat" data-k="${k}" aria-pressed="false"><i data-lucide="${v.icon}"></i>${v.label}</button>`).join('');
   return `<section class="card"><div class="sec-h"><h2>Phản hồi cộng đồng</h2><span class="muted mini" id="cmCount">${n} bình luận</span></div>
