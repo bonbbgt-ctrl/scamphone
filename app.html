@@ -3008,6 +3008,67 @@ svg.tc{display:block;width:100%;height:auto;overflow:visible}
  .view:has(.lw-dh) .lw-facts{grid-template-columns:1fr}
 }
 
+
+/* Legal pages v2: real action cards, source panels and readable legal tips */
+.lw-action-panel,.lw-source-box{margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:0 8px 24px -22px rgba(15,35,30,.5)}
+.lw-box-head{display:flex;align-items:center;gap:11px;margin:0 0 12px}
+.lw-box-head>div{min-width:0;display:grid;gap:3px}
+.lw-box-head b{font-size:14px;font-weight:800;line-height:1.35}
+.lw-box-head small{font-size:11.5px;line-height:1.45;color:var(--muted)}
+.lw-head-ic,.lw-source-ic,.lw-action-ic,.lw-tip-ic,.lw-wipe-ic{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--brand) 10%,var(--surface));color:var(--brand)}
+.lw-head-ic svg,.lw-source-ic svg,.lw-action-ic svg,.lw-tip-ic svg,.lw-wipe-ic svg{width:18px;height:18px}
+.lw-action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.lw-action{position:relative;min-width:0;min-height:76px;display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2,var(--surface));color:var(--fg);text-align:left}
+.lw-action:active,.lw-source:active{transform:scale(.99)}
+.lw-action>span:nth-child(2){min-width:0;display:grid;gap:4px;padding-right:14px}
+.lw-action b{font-size:12.5px;font-weight:800;line-height:1.35}
+.lw-action small{font-size:11px;line-height:1.45;color:var(--muted)}
+.lw-action em{position:absolute;right:9px;top:8px;font-style:normal;font-size:8px;letter-spacing:.04em;font-weight:800;color:var(--brand);opacity:.85}
+.lw-action-ic{width:34px;height:34px;border-radius:11px}
+.lw-action-arr{position:absolute;right:9px;bottom:9px;width:14px;height:14px;color:var(--muted)}
+.lw-tip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.lw-tipcard{display:flex;align-items:flex-start;gap:10px;min-width:0;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
+.lw-tipcard b{display:block;font-size:12.5px;line-height:1.4;font-weight:800}
+.lw-tipcard p{margin:5px 0 0;color:var(--muted);font-size:11.7px;line-height:1.6}
+.lw-tipcard.warn{border-color:color-mix(in srgb,#d97706 35%,var(--line));background:color-mix(in srgb,#f59e0b 5%,var(--surface))}
+.lw-tipcard.warn .lw-tip-ic{background:#fff3d8;color:#a16207}
+.lw-source-box{display:grid;gap:8px}
+.lw-source-box .lw-box-head{margin-bottom:3px}
+.lw-source{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2,var(--surface));color:var(--fg);text-decoration:none;min-width:0}
+.lw-source-t{min-width:0;flex:1;display:grid;gap:3px}
+.lw-source-t b{font-size:12px;line-height:1.4;font-weight:800}
+.lw-source-t small{font-size:10.8px;line-height:1.5;color:var(--muted)}
+.lw-source-go{width:15px;height:15px;flex:none;color:var(--brand)}
+.lw-law-intro{display:flex;gap:11px;padding:13px 14px;border:1px solid #bfdbfe;border-radius:15px;background:#eff6ff;margin:12px 0;color:#1e3a8a}
+.lw-law-intro-ic{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:11px;background:#dbeafe;color:#1d4ed8}
+.lw-law-intro-ic svg{width:18px;height:18px}
+.lw-law-intro b{font-size:13px;font-weight:800}
+.lw-law-intro p{margin:4px 0 0;font-size:11.8px;line-height:1.6;color:#334b70}
+.lw-wipe{display:flex;align-items:center;gap:11px;padding:13px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.lw-wipe .t{min-width:0;flex:1}
+.lw-wipe .t b{font-size:13px}
+.lw-wipe .t .mini{font-size:11px;line-height:1.5;white-space:normal}
+.lw-wipe .btn{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.lw-wipe .btn svg{width:14px;height:14px}
+.lw-end{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.lw-end .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 14px;border-radius:12px}
+.lw-end .btn svg{width:16px;height:16px}
+.view:has(.lw-action-panel) .lw-h{margin-top:20px}
+.view:has(.lw-action-panel) .lw-h h2{display:flex;align-items:center;gap:8px}
+.view:has(.lw-action-panel) .lw-h h2 svg{width:17px;height:17px;color:var(--brand)}
+.view:has(.lw-action-panel) .lw-stats{margin:12px 0}
+@media(max-width:560px){
+ .lw-action-panel,.lw-source-box{padding:12px;border-radius:15px}
+ .lw-action-grid,.lw-tip-grid{grid-template-columns:1fr}
+ .lw-action{min-height:68px}
+ .lw-tipcard{padding:12px}
+ .lw-wipe{align-items:flex-start;flex-wrap:wrap}
+ .lw-wipe .t{flex:1 1 calc(100% - 54px)}
+ .lw-wipe .btn{margin-left:48px}
+ .lw-end{display:grid;grid-template-columns:1fr}
+ .lw-end .btn{width:100%}
+}
+
 </style>
 
 <script id="sp-js">
@@ -3252,20 +3313,29 @@ views.tips=function(){
 };
 views.law=function(){
   var hs=LAWS.filter(function(l){return l.kind==='hs'}),vb=LAWS.filter(function(l){return l.kind==='vb'});
-  return backBtn()+pg('scale','Pháp luật về lừa đảo','Điều luật, mức xử lý và việc cần làm khi gặp hoặc bị lừa.',1)
-   +'<div class="lw-stats"><div><b>'+hs.length+'</b><span>Điều luật</span></div><div><b>'+vb.length+'</b><span>Văn bản liên quan</span></div><div><b>'+HELP.length+'</b><span>Bước xử lý</span></div></div>'
-   +'<a class="lw-sos" href="tel:113"><span class="lw-si"><i data-lucide="siren"></i></span><span><b>Đang bị lừa hoặc bị đe dọa?</b><span class="s">Gọi công an khi khẩn cấp, rồi làm theo các bước bên dưới.</span></span><span class="lw-go">Gọi 113</span></a>'
-   +'<div class="lw-h"><h2>Tra nhanh theo hành vi</h2></div>'
-   +'<section class="card lw-grp">'+QUICK.map(function(q){return '<button type="button" class="lw-q" data-law="'+q[3]+'"><i data-lucide="'+q[0]+'"></i><span>'+q[1]+'</span><em>'+q[2]+'</em></button>'}).join('')+'</section>'
-   +'<div class="lw-h"><h2>Bộ luật Hình sự</h2><span>'+hs.length+' điều</span></div><section class="card lw-grp">'+hs.map(liRow).join('')+'</section>'
-   +'<section class="card lw-c" style="display:flex;align-items:flex-start;gap:14px;border-left:4px solid #0f766e"><span style="width:56px;height:56px;flex:none;display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:5px"><img src="https://cdn.haitrieu.com/wp-content/uploads/2022/06/Logo-Bo-Cong-An.png" alt="Biểu trưng Bộ Công an" loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:contain"></span><div><b>Khuyến cáo an toàn khi tiếp xúc với người tự xưng là cán bộ Công an</b><p class="muted mini" style="margin:4px 0 0">Không cung cấp mã OTP, không cài ứng dụng từ đường link lạ, không chuyển tiền theo yêu cầu của người gọi tự xưng là cán bộ. Hình ảnh biểu trưng chỉ dùng để nhận diện chủ đề thông tin; CheckSố không thuộc, không đại diện và không được hiểu là được Bộ Công an xác nhận hoặc bảo trợ.</p></div></section>'+'<div class="lw-h"><h2>Văn bản liên quan</h2></div><section class="card lw-grp">'+vb.map(liRow).join('')+'</section>'
-   +'<div class="lw-h"><h2>Lỡ bị lừa thì làm gì?</h2></div>'
+  return backBtn()+pg('scale','Pháp luật về lừa đảo','Tra cứu điều luật theo hành vi, đọc khung xử lý và xem nguồn văn bản chính thức.',1,[['landmark','Văn bản Việt Nam'],['book-open','Tóm lược theo điều khoản']])
+   +'<div class="lw-stats"><div><b>'+hs.length+'</b><span>Nhóm điều luật</span></div><div><b>'+vb.length+'</b><span>Văn bản liên quan</span></div><div><b>'+HELP.length+'</b><span>Bước xử lý</span></div></div>'
+   +'<section class="lw-law-intro"><span class="lw-law-intro-ic"><i data-lucide="info"></i></span><div><b>Đọc đúng trước khi áp dụng</b><p>Một hành vi có thể liên quan nhiều quy định. Tội danh, điều khoản và mức xử lý phụ thuộc chứng cứ, lỗi, hậu quả, giá trị tài sản và kết luận của cơ quan có thẩm quyền. Các ví dụ dưới đây không tự động kết luận một số điện thoại hay cá nhân phạm tội.</p></div></section>'
+   +'<a class="lw-sos" href="tel:113"><span class="lw-si"><i data-lucide="siren"></i></span><span><b>Đang gặp nguy hiểm hoặc bị đe dọa?</b><span class="s">Gọi 113 khi cần hỗ trợ khẩn cấp; nếu đã chuyển tiền, liên hệ ngân hàng ngay.</span></span><span class="lw-go">Gọi 113</span></a>'
+   +'<div class="lw-box-head"><span class="lw-head-ic"><i data-lucide="scan-search"></i></span><div><b>Tra cứu nhanh theo hành vi</b><small>Chọn tình huống gần nhất để mở điều luật liên quan</small></div></div>'
+   +'<section class="lw-action-panel"><div class="lw-action-grid">'+QUICK.map(function(q){return '<button type="button" class="lw-action" data-law="'+q[3]+'"><span class="lw-action-ic"><i data-lucide="'+q[0]+'"></i></span><span><b>'+q[1]+'</b><small>Tham khảo '+q[2]+'</small></span><i class="lw-action-arr" data-lucide="chevron-right"></i></button>'}).join('')+'</div></section>'
+   +'<div class="lw-h"><h2><i data-lucide="gavel"></i> Bộ luật Hình sự</h2><span>'+hs.length+' nhóm quy định</span></div><section class="card lw-grp">'+hs.map(liRow).join('')+'</section>'
+   +'<section class="lw-tip-grid">'+lawTip('scale','Hình sự không đồng nghĩa với cảnh báo cộng đồng','Muốn xử lý hình sự phải có căn cứ về hành vi phạm tội, lỗi, chủ thể và các yếu tố cấu thành theo luật; không thể chỉ dựa vào lượt báo cáo hoặc điểm rủi ro.','warn')+lawTip('wallet','Tách bạch xử phạt hành chính và hình sự','Một hành vi có thể bị xử phạt hành chính hoặc bị truy cứu hình sự tùy điều kiện luật định; không tự cộng gộp các mức phạt của nhiều văn bản.')+'</section>'
+   +'<div class="lw-h"><h2><i data-lucide="landmark"></i> Văn bản liên quan</h2><span>'+vb.length+' văn bản</span></div><section class="card lw-grp">'+vb.map(liRow).join('')+'</section>'
+   +'<section class="card lw-source-box"><div class="lw-box-head"><span class="lw-head-ic"><i data-lucide="book-open-check"></i></span><div><b>Tra cứu văn bản gốc</b><small>Nguồn chính thức để đối chiếu nội dung và hiệu lực</small></div></div>'
+   +lawSourceCard('86','Luật 86/2025/QH15 sửa đổi, bổ sung Bộ luật Hình sự','Hiệu lực 01/07/2025','https://vanban.chinhphu.vn/?docid=214583&pageid=27160','Quốc hội')
+   +lawSourceCard('340','Nghị định 340/2025/NĐ-CP','Xử phạt vi phạm hành chính lĩnh vực tiền tệ và ngân hàng · hiệu lực 09/02/2026','https://vanban.chinhphu.vn/?classid=1&docid=216349&orggroupid=2&pageid=27160','Chính phủ')
+   +lawSourceCard('91','Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15','Hiệu lực 01/01/2026','https://vanban.chinhphu.vn/?docid=214590&pageid=27160','Quốc hội')
+   +lawSourceCard('356','Nghị định 356/2025/NĐ-CP','Hướng dẫn thi hành Luật Bảo vệ dữ liệu cá nhân','https://vanban.chinhphu.vn/?docid=216387&pageid=27160','Chính phủ')
+   +lawSourceCard('330','Nghị định 330/2026/NĐ-CP','Xử phạt trong lĩnh vực an ninh mạng và bảo vệ dữ liệu cá nhân · hiệu lực 19/08/2026','https://vanban.chinhphu.vn/?classid=1&docid=219266&pageid=27160&typegroupid=4','Chính phủ')
+   +lawSourceCard('363','Nghị định 363/2026/NĐ-CP','Xử phạt vi phạm hành chính trong lĩnh vực dữ liệu · hiệu lực 11/11/2026','https://vanban.chinhphu.vn/?classid=0&docid=219598&pageid=27160','Chính phủ')
+   +'</section>'
+   +'<div class="lw-h"><h2><i data-lucide="life-buoy"></i> Nếu đã bị lừa, hãy làm theo thứ tự</h2></div>'
    +'<section class="card lw-c"><ol class="lw-steps">'+HELP.map(function(h,i){return '<li><i>'+(i+1)+'</i><div><b>'+h[0]+'</b><p>'+h[1]+'</p></div></li>'}).join('')+'</ol></section>'
-   +'<div class="lw-h"><h2>Điều khoản ứng dụng</h2></div>'
-   +'<section class="card lw-grp">'
-     +'<button type="button" class="lw-row" data-go="terms"><span class="av brand"><i data-lucide="file-text"></i></span><span class="t"><b>Điều khoản sử dụng</b><div class="muted mini">Quyền, nghĩa vụ khi dùng CheckSố</div></span><i data-lucide="chevron-right"></i></button>'
-     +'<button type="button" class="lw-row" data-go="privacy"><span class="av brand"><i data-lucide="shield-check"></i></span><span class="t"><b>Chính sách bảo mật</b><div class="muted mini">Dữ liệu được xử lý và quyền của bạn</div></span><i data-lucide="chevron-right"></i></button>'
-   +'</section>'+DISC;
+   +'<div class="lw-h"><h2><i data-lucide="files"></i> Chính sách CheckSố</h2></div><section class="lw-action-panel"><div class="lw-action-grid">'
+   +lawAction('terms','file-text','Điều khoản sử dụng','Quyền và trách nhiệm khi dùng dịch vụ','ĐỌC')
+   +lawAction('privacy','shield-check','Chính sách bảo mật','Dữ liệu cá nhân và quyền của bạn','ĐỌC')
+   +'</div></section>'+DISC;
 };
 views.lawDetail=function(){
   var l=law(state.lawId);if(!l)return views.law();
@@ -3279,17 +3349,50 @@ views.lawDetail=function(){
   if(l.rel&&l.rel.length)out+='<div class="lw-h"><h2>Xem thêm</h2></div><div class="lw-rel">'+l.rel.map(function(r){var x=law(r);return x?'<button type="button" data-law="'+x.id+'"><i data-lucide="scale"></i>'+(x.kind==='hs'?'Điều '+x.no:shortName(x).replace('Luật Bảo vệ dữ liệu cá nhân 2025','Luật BVDLCN 2025'))+'</button>':''}).join('')+'</div>';
   return out+DISC;
 };
+function lawSourceCard(id,title,desc,url,issuer){
+  return '<a class="lw-source" href="'+url+'" target="_blank" rel="noopener noreferrer"><span class="lw-source-ic"><i data-lucide="file-check-2"></i></span><span class="lw-source-t"><b>'+title+'</b><small>'+issuer+' · '+desc+'</small></span><i class="lw-source-go" data-lucide="external-link"></i></a>';
+}
+function lawAction(go,ic,title,desc,tag){
+  return '<button type="button" class="lw-action" data-go="'+go+'"><span class="lw-action-ic"><i data-lucide="'+ic+'"></i></span><span><b>'+title+'</b><small>'+desc+'</small></span><em>'+tag+'</em><i class="lw-action-arr" data-lucide="chevron-right"></i></button>';
+}
+function lawTip(ic,title,desc,kind){
+  return '<article class="lw-tipcard '+(kind||'')+'"><span class="lw-tip-ic"><i data-lucide="'+ic+'"></i></span><div><b>'+title+'</b><p>'+desc+'</p></div></article>';
+}
+function lawSourcesPrivacy(){
+  return '<section class="card lw-source-box"><div class="lw-box-head"><span class="lw-head-ic"><i data-lucide="landmark"></i></span><div><b>Văn bản pháp luật gốc</b><small>Liên kết đến Cổng thông tin điện tử Chính phủ</small></div></div>'
+   +lawSourceCard('91','Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15','Hiệu lực 01/01/2026','https://vanban.chinhphu.vn/?docid=214590&pageid=27160','Quốc hội')
+   +lawSourceCard('356','Nghị định 356/2025/NĐ-CP','Hướng dẫn thi hành Luật Bảo vệ dữ liệu cá nhân · hiệu lực 01/01/2026','https://vanban.chinhphu.vn/?docid=216387&pageid=27160','Chính phủ')
+   +lawSourceCard('330','Nghị định 330/2026/NĐ-CP','Xử phạt vi phạm hành chính trong lĩnh vực an ninh mạng và bảo vệ dữ liệu cá nhân · hiệu lực 19/08/2026','https://vanban.chinhphu.vn/?classid=1&docid=219266&pageid=27160&typegroupid=4','Chính phủ')
+   +lawSourceCard('363','Nghị định 363/2026/NĐ-CP','Xử phạt vi phạm hành chính trong lĩnh vực dữ liệu · hiệu lực 11/11/2026','https://vanban.chinhphu.vn/?classid=0&docid=219598&pageid=27160','Chính phủ')
+   +'</section>';
+}
 views.terms=function(){
-  return backBtn()+pg('file-text','Điều khoản sử dụng','Vui lòng đọc kỹ trước khi sử dụng CheckSố.',1,[['list-ordered',TERMS.length+' mục'],['clock',readMin(TERMS)+' phút đọc']])
-   +sumCard(TERMS_SUM)+docHtml(TERMS,'tm')+signCard('Điều khoản sử dụng CheckSố')
-   +'<div class="lw-note warn"><i data-lucide="triangle-alert"></i><span>Bản dùng cho giai đoạn thử nghiệm. Trước khi phát hành, đơn vị vận hành nên điền thông tin liên hệ và nhờ luật sư rà soát.</span></div>'
-   +'<div class="lw-end"><button class="btn btn-ghost" type="button" data-go="privacy"><i data-lucide="shield-check"></i>Xem Chính sách bảo mật</button></div>';
+  return backBtn()+pg('file-text','Điều khoản sử dụng','Quy tắc sử dụng, quyền và trách nhiệm của người dùng và đơn vị vận hành CheckSố.',1,[['list-ordered',TERMS.length+' mục'],['clock',readMin(TERMS)+' phút đọc']])
+   +sumCard(TERMS_SUM)
+   +'<section class="lw-action-panel"><div class="lw-box-head"><span class="lw-head-ic"><i data-lucide="compass"></i></span><div><b>Trung tâm điều hướng</b><small>Đi thẳng đến nội dung bạn cần</small></div></div><div class="lw-action-grid">'
+   +lawAction('law','scale','Quy định pháp luật','Các điều luật và văn bản liên quan','TRA CỨU')
+   +lawAction('privacy','shield-check','Chính sách bảo mật','Dữ liệu cá nhân và quyền kiểm soát','QUYỀN RIÊNG TƯ')
+   +lawAction('tips','lightbulb','Mẹo an toàn','Cách sử dụng và báo cáo an toàn','HƯỚNG DẪN')
+   +'</div></section>'
+   +'<section class="lw-tip-grid">'+lawTip('clipboard-check','Trước khi gửi báo cáo','Chỉ mô tả sự việc bạn trực tiếp trải qua; ghi rõ thời điểm, phương thức liên hệ và bằng chứng. Không suy đoán danh tính hoặc kết luận ai đó phạm tội.')+lawTip('user-round-check','Tôn trọng quyền của người khác','Không công khai CCCD, địa chỉ, tài khoản ngân hàng, dữ liệu riêng tư hoặc hình ảnh nhận diện không cần thiết. Che thông tin của bên thứ ba trước khi tải bằng chứng.')+lawTip('scale','Hiểu đúng kết quả tra cứu','Nhãn cảnh báo và điểm rủi ro là thông tin tham khảo từ dữ liệu cộng đồng; không phải kết luận điều tra, truy tố hay xét xử.','warn')+'</section>'
+   +docHtml(TERMS,'tm')+signCard('Điều khoản sử dụng CheckSố')
+   +'<div class="lw-note warn"><i data-lucide="alert-triangle"></i><span>Trước khi phát hành chính thức, đơn vị vận hành phải thay các trường thông tin còn để trống, công bố kênh tiếp nhận yêu cầu và rà soát nội dung theo mô hình xử lý dữ liệu thực tế. Không được xem bản mẫu này là tư vấn pháp lý.</span></div>'
+   +'<div class="lw-end"><button class="btn btn-p" type="button" data-go="privacy"><i data-lucide="shield-check"></i>Đọc Chính sách bảo mật</button><button class="btn btn-ghost" type="button" data-go="law"><i data-lucide="scale"></i>Tra cứu pháp luật</button></div>';
 };
 views.privacy=function(){
-  return backBtn()+pg('shield-check','Chính sách bảo mật','Dữ liệu nào được xử lý, vì sao và bạn kiểm soát ra sao.',1,[['list-ordered',PRIV.length+' mục'],['clock',readMin(PRIV)+' phút đọc']])
-   +sumCard(PRIV_SUM)+docHtml(PRIV,'pv')+signCard('Chính sách bảo mật CheckSố')
-   +'<section class="card lw-wipe"><span class="av danger" style="width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none"><i data-lucide="trash-2"></i></span><div class="t"><b>Xóa dữ liệu trên máy này</b><div class="muted mini">Lịch sử tra cứu, số đã chặn, phiên đăng nhập</div></div><button class="btn btn-ghost" type="button" data-lw-wipe>Xóa</button></section>'
-   +'<div class="lw-end"><button class="btn btn-ghost" type="button" data-go="terms"><i data-lucide="file-text"></i>Xem Điều khoản sử dụng</button></div>';
+  return backBtn()+pg('shield-check','Chính sách bảo mật','Minh bạch dữ liệu được thu thập, mục đích xử lý, thời hạn lưu trữ và quyền của bạn.',1,[['list-ordered',PRIV.length+' mục'],['clock',readMin(PRIV)+' phút đọc']])
+   +sumCard(PRIV_SUM)
+   +'<section class="lw-action-panel"><div class="lw-box-head"><span class="lw-head-ic"><i data-lucide="shield-check"></i></span><div><b>Quyền riêng tư của bạn</b><small>Các thao tác và thông tin cần biết</small></div></div><div class="lw-action-grid">'
+   +lawAction('pv1','database','Dữ liệu được xử lý','Xem nhóm dữ liệu và mục đích sử dụng','DỮ LIỆU')
+   +lawAction('pv4','user-round-check','Quyền của chủ thể dữ liệu','Truy cập, chỉnh sửa, xóa và rút lại đồng ý theo luật','QUYỀN')
+   +lawAction('pv5','hard-drive','Lưu trữ và thời hạn','Phân biệt dữ liệu trên thiết bị và máy chủ','LƯU TRỮ')
+   +'</div></section>'
+   +'<section class="lw-tip-grid">'+lawTip('minimize-2','Chỉ cung cấp thông tin cần thiết','Không gửi OTP, mật khẩu, mã PIN, ảnh giấy tờ hoặc dữ liệu nhạy cảm vào phần mô tả báo cáo. Nếu bằng chứng có thông tin người khác, hãy che trước khi tải lên.')+lawTip('laptop','Dữ liệu trên thiết bị khác dữ liệu máy chủ','Nút xóa ở cuối trang chỉ xóa các mục lưu cục bộ được liệt kê trên thiết bị hiện tại; không đồng nghĩa với việc xóa báo cáo hoặc dữ liệu đã gửi lên máy chủ.','warn')+lawTip('mail','Gửi yêu cầu về dữ liệu','Sử dụng kênh liên hệ chính thức do đơn vị vận hành công bố. Không gửi mật khẩu, OTP hoặc toàn bộ giấy tờ tùy thân qua kênh không xác thực.')+'</section>'
+   +docHtml(PRIV,'pv')
+   +lawSourcesPrivacy()
+   +signCard('Chính sách bảo mật CheckSố')
+   +'<section class="card lw-wipe"><span class="lw-wipe-ic"><i data-lucide="trash-2"></i></span><div class="t"><b>Xóa dữ liệu trên thiết bị này</b><div class="muted mini">Chỉ xóa lịch sử tra cứu, số đã chặn và phiên đăng nhập lưu cục bộ; không xóa dữ liệu đã gửi lên máy chủ.</div></div><button class="btn btn-danger" type="button" data-lw-wipe><i data-lucide="trash-2"></i>Xóa trên máy</button></section>'
+   +'<div class="lw-end"><button class="btn btn-p" type="button" data-go="terms"><i data-lucide="file-text"></i>Đọc Điều khoản sử dụng</button><button class="btn btn-ghost" type="button" data-go="law"><i data-lucide="scale"></i>Tra cứu pháp luật</button></div>';
 };
 ['tips','law','lawDetail','terms','privacy'].forEach(function(n){if(SUB.indexOf(n)<0)SUB.push(n)});
 
