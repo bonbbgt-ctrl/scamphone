@@ -4282,10 +4282,10 @@ views.lawDetail=function(){
     +'<div class="lw-detail-kicker"><span class="lw-detail-kicker-icon"><i data-lucide="book-open-check"></i></span><span>CẨM NANG PHÁP LUẬT</span><span class="lw-detail-kicker-line"></span><span class="lw-detail-kicker-type">'+(l.kind==='hs'?'QUY ĐỊNH HÌNH SỰ':'QUY ĐỊNH PHÁP LUẬT')+'</span></div>'
     +'<div class="lw-top">'+badge(l)+'<div class="lw-title-copy"><h2>'+l.name+'</h2><p class="lw-src"><i data-lucide="bookmark"></i>'+l.src+'</p></div></div>'
     +'<div class="lw-gist"><span class="lw-gist-icon"><i data-lucide="info"></i></span><div class="lw-gist-copy"><span class="lw-gist-label">TÓM TẮT QUY ĐỊNH</span><p>'+l.gist+'</p></div></div>'
-    +'<div class="lw-facts"><div><small><i data-lucide="gavel"></i>'+(l.kind==='hs'?'Mức xử lý cao nhất':'Nội dung chính')+'</small><b>'+l.max+'</b></div>'
+    +'<div class="lw-facts"><div><small><i data-lucide="gavel"></i>'+(l.kind==='hs'?'Mức xử lý cao nhất':(l.tiers&&l.tiers.length?'Mức phạt hành chính':'Nội dung chính'))+'</small><b>'+l.max+'</b></div>'
     +'<div><small><i data-lucide="book-text"></i>Loại văn bản</small><b>'+(l.kind==='hs'?'Bộ luật Hình sự':'Văn bản liên quan')+'</b></div></div></section>'+authorityCard(l);
   if(l.acts&&l.acts.length)out+='<section class="card lw-c lw-detail-block">'+lawBlockHeading('scan-eye','Hành vi được đề cập','Những hành vi có thể thuộc phạm vi điều chỉnh của quy định')+lawPointList(l.acts,'acts')+'</section>';
-  if(l.tiers&&l.tiers.length)out+='<section class="card lw-c lw-detail-block">'+lawBlockHeading('scale','Các khung xử lý','Mức hình phạt và điều kiện tương ứng theo từng khoản')+l.tiers.map(function(t,i){
+  if(l.tiers&&l.tiers.length)out+='<section class="card lw-c lw-detail-block">'+lawBlockHeading('scale',l.kind==='vb'?'Mức xử phạt hành chính':'Các khung hình phạt',l.kind==='vb'?'Mức tiền phạt theo số lượng tài khoản và chủ thể vi phạm':'Mức hình phạt chính và điều kiện tương ứng theo từng khoản')+l.tiers.map(function(t,i){
     return '<article class="lw-tier" style="--tc:'+t.lv+'">'
       +'<div class="lw-tier-head"><span class="lw-kb"><i data-lucide="layers"></i>'+t.k+'</span><span class="lw-tier-index">'+String(i+1).padStart(2,'0')+' / '+String(l.tiers.length).padStart(2,'0')+'</span></div>'
       +'<div class="lw-tier-main"><div class="lw-tier-punishment"><span class="lw-tier-label"><i data-lucide="gavel"></i>'+(l.kind==='vb'?'MỨC PHẠT HÀNH CHÍNH':'HÌNH PHẠT')+'</span><p>'+t.p+'</p></div>'
