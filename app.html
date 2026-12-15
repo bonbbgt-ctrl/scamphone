@@ -4087,7 +4087,7 @@ var LAWS=[
   tiers:[
    {k:'Khoản 5 điểm a · 1 đến dưới 10 tài khoản',lv:T2,w:'Mua, bán, thuê, cho thuê, mượn, cho mượn tài khoản thanh toán hoặc mua, bán thông tin tài khoản thanh toán với số lượng từ 1 đến dưới 10 tài khoản, và chưa đến mức bị truy cứu trách nhiệm hình sự.',p:'Cá nhân: phạt tiền từ 100 triệu đến 150 triệu đồng. Tổ chức: từ 200 triệu đến 300 triệu đồng.'},
    {k:'Khoản 6 điểm b · từ 10 tài khoản',lv:T3,w:'Cùng nhóm hành vi trên với số lượng từ 10 tài khoản trở lên, và chưa đến mức bị truy cứu trách nhiệm hình sự.',p:'Cá nhân: phạt tiền từ 150 triệu đến 200 triệu đồng. Tổ chức: từ 300 triệu đến 400 triệu đồng.'}],
-  points:['Mức tại Chương II Nghị định 340 áp dụng cho cá nhân; tổ chức có cùng hành vi bị phạt gấp 2 lần theo điểm a khoản 3 Điều 5.','Ngoại lệ: đối với cá nhân là người làm việc tại quỹ tín dụng nhân dân, tổ chức tài chính vi mô hoặc đơn vị phụ thuộc thuộc trường hợp điểm b khoản 3 Điều 5, mức tiền phạt được xác định theo quy định riêng tại điểm này.'],
+  points:['Mức tại Chương II Nghị định 340 áp dụng cho cá nhân; tổ chức có cùng hành vi bị phạt gấp 2 lần theo điểm a khoản 3 Điều 5.','Trường hợp đặc biệt theo điểm b khoản 3 Điều 5: cá nhân là người làm việc tại quỹ tín dụng nhân dân, tổ chức tài chính vi mô hoặc đơn vị phụ thuộc của các tổ chức này bị phạt bằng 10% mức tiền phạt tại Chương II; tổ chức thuộc nhóm này bị phạt bằng 2 lần mức áp dụng cho cá nhân tương ứng.'],
   extra:'Biện pháp khắc phục hậu quả: đối với hành vi tại khoản 5 điểm a Điều 30 (từ 1 đến dưới 10 tài khoản), buộc nộp vào ngân sách nhà nước số lợi bất hợp pháp theo điểm a khoản 10 Điều 30. Không tự suy rộng biện pháp này sang khoản 6 điểm b nếu điều khoản không liệt kê. Mức xử phạt hành chính chỉ áp dụng khi hành vi chưa đến mức bị truy cứu trách nhiệm hình sự.',
   age:'Đây là xử phạt vi phạm hành chính, không phải khung hình phạt tù. Mức áp dụng phụ thuộc chủ thể là cá nhân hay tổ chức và số lượng tài khoản.',
   tip:'Không cho thuê, cho mượn hoặc bán tài khoản ngân hàng. Không nhận tiền hoa hồng để nhận hộ/chuyển hộ tiền không rõ nguồn gốc.',
@@ -4288,7 +4288,7 @@ views.lawDetail=function(){
   if(l.tiers&&l.tiers.length)out+='<section class="card lw-c lw-detail-block">'+lawBlockHeading('scale','Các khung xử lý','Mức hình phạt và điều kiện tương ứng theo từng khoản')+l.tiers.map(function(t,i){
     return '<article class="lw-tier" style="--tc:'+t.lv+'">'
       +'<div class="lw-tier-head"><span class="lw-kb"><i data-lucide="layers"></i>'+t.k+'</span><span class="lw-tier-index">'+String(i+1).padStart(2,'0')+' / '+String(l.tiers.length).padStart(2,'0')+'</span></div>'
-      +'<div class="lw-tier-main"><div class="lw-tier-punishment"><span class="lw-tier-label"><i data-lucide="gavel"></i>HÌNH PHẠT</span><p>'+t.p+'</p></div>'
+      +'<div class="lw-tier-main"><div class="lw-tier-punishment"><span class="lw-tier-label"><i data-lucide="gavel"></i>'+(l.kind==='vb'?'MỨC PHẠT HÀNH CHÍNH':'HÌNH PHẠT')+'</span><p>'+t.p+'</p></div>'
       +'<div class="lw-tier-condition"><span class="lw-tier-label"><i data-lucide="scale"></i>ĐIỀU KIỆN ÁP DỤNG</span><p>'+t.w+'</p></div></div></article>';
   }).join('')+'</section>';
   if(l.corporateTiers&&l.corporateTiers.length){
