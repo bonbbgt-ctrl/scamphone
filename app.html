@@ -3105,12 +3105,40 @@ var PRIV=[
  ['Thay đổi chính sách',['Khi cập nhật Chính sách, chúng tôi sẽ thông báo trong Ứng dụng. Phiên bản mới có hiệu lực từ ngày công bố.']],
  ['Liên hệ',['Đơn vị chịu trách nhiệm xử lý dữ liệu: '+PH,'Kênh tiếp nhận yêu cầu về dữ liệu cá nhân: '+PH]]
 ];
+function docIcon(title){
+  var t=String(title||'').toLowerCase();
+  if(/đồng ý|chấp nhận/.test(t))return 'handshake';
+  if(/dịch vụ|cung cấp/.test(t))return 'layout-dashboard';
+  if(/kết quả|tham khảo/.test(t))return 'info';
+  if(/tài khoản|đăng nhập/.test(t))return 'user-round';
+  if(/báo cáo|bình luận/.test(t))return 'message-square-text';
+  if(/kiểm duyệt|nội dung/.test(t))return 'shield-check';
+  if(/gỡ số/.test(t))return 'file-check';
+  if(/cấm|vi phạm/.test(t))return 'ban';
+  if(/sở hữu trí tuệ/.test(t))return 'copyright';
+  if(/trách nhiệm|miễn trừ/.test(t))return 'scale';
+  if(/tranh chấp|luật áp dụng/.test(t))return 'landmark';
+  if(/liên hệ/.test(t))return 'contact';
+  if(/dữ liệu/.test(t))return 'database';
+  if(/mục đích/.test(t))return 'target';
+  if(/quyền/.test(t))return 'user-check';
+  if(/lưu trữ|thời hạn/.test(t))return 'hard-drive';
+  if(/chia sẻ/.test(t))return 'share-2';
+  if(/bảo mật/.test(t))return 'lock-keyhole';
+  if(/người dưới/.test(t))return 'users';
+  if(/thay đổi/.test(t))return 'refresh-cw';
+  return 'file-text';
+}
 function docHtml(arr,pre){
   var toc='<nav class="lw-toc" aria-label="Mục lục">'+arr.map(function(s,i){return '<button type="button" data-lw-go="'+pre+(i+1)+'"><i>'+(i+1)+'</i>'+s[0]+'</button>'}).join('')+'</nav>';
   var body='<section class="card lw-docs">'+arr.map(function(s,i){
-    return '<div class="lw-sec" id="'+pre+(i+1)+'"><div class="lw-dt"><i>'+(i+1)+'</i><h3>'+s[0]+'</h3></div>'+s[1].map(function(x){return Array.isArray(x)?'<ul>'+x.map(function(l){return '<li>'+l+'</li>'}).join('')+'</ul>':'<p>'+x+'</p>'}).join('')+'</div>';
+    return '<div class="lw-sec" id="'+pre+(i+1)+'"><div class="lw-dt"><i>'+(i+1)+'</i><h3><i data-lucide="'+docIcon(s[0])+'" style="width:17px;height:17px;vertical-align:-3px;margin-right:6px;color:var(--brand)"></i>'+s[0]+'</h3></div>'+s[1].map(function(x){return Array.isArray(x)?'<ul>'+x.map(function(l){return '<li>'+l+'</li>'}).join('')+'</ul>':'<p>'+x+'</p>'}).join('')+'</div>';
   }).join('')+'</section>';
   return toc+body;
+}
+function authorityCard(l){
+  var gov=l.id==='nd340',title=gov?'Chính phủ':'Quốc hội',sub=gov?'Cơ quan ban hành nghị định':'Cơ quan ban hành luật, bộ luật';
+  return '<section class="card lw-c" style="display:flex;align-items:flex-start;gap:12px;border-left:4px solid '+(gov?'#2563eb':'#0f766e')+'"><span class="av brand" style="flex:none"><i data-lucide="landmark"></i></span><div><b>'+title+'</b><p class="muted mini" style="margin:4px 0 0">'+sub+'. Thông tin cơ quan ban hành được tách biệt với phần giải thích của CheckSố.</p></div></section>';
 }
 function pg(ic,title,sub,ver,chips){
   var m='';
@@ -3145,7 +3173,7 @@ views.law=function(){
    +'<div class="lw-h"><h2>Tra nhanh theo hành vi</h2></div>'
    +'<section class="card lw-grp">'+QUICK.map(function(q){return '<button type="button" class="lw-q" data-law="'+q[3]+'"><i data-lucide="'+q[0]+'"></i><span>'+q[1]+'</span><em>'+q[2]+'</em></button>'}).join('')+'</section>'
    +'<div class="lw-h"><h2>Bộ luật Hình sự</h2><span>'+hs.length+' điều</span></div><section class="card lw-grp">'+hs.map(liRow).join('')+'</section>'
-   +'<div class="lw-h"><h2>Văn bản liên quan</h2></div><section class="card lw-grp">'+vb.map(liRow).join('')+'</section>'
+   +'<section class="card lw-c" style="display:flex;align-items:flex-start;gap:12px;border-left:4px solid #0f766e"><span class="av brand" style="flex:none"><i data-lucide="shield-check"></i></span><div><b>Khuyến cáo an toàn từ cơ quan Công an</b><p class="muted mini" style="margin:4px 0 0">Không cung cấp mã OTP, không cài ứng dụng từ đường link lạ, không chuyển tiền theo yêu cầu của người gọi tự xưng là cán bộ. CheckSố sử dụng biểu tượng minh họa để phân loại thông tin, không đại diện cho Bộ Công an hay cơ quan nhà nước.</p></div></section>'+'<div class="lw-h"><h2>Văn bản liên quan</h2></div><section class="card lw-grp">'+vb.map(liRow).join('')+'</section>'
    +'<div class="lw-h"><h2>Lỡ bị lừa thì làm gì?</h2></div>'
    +'<section class="card lw-c"><ol class="lw-steps">'+HELP.map(function(h,i){return '<li><i>'+(i+1)+'</i><div><b>'+h[0]+'</b><p>'+h[1]+'</p></div></li>'}).join('')+'</ol></section>'
    +'<div class="lw-h"><h2>Điều khoản ứng dụng</h2></div>'
@@ -3156,7 +3184,7 @@ views.law=function(){
 };
 views.lawDetail=function(){
   var l=law(state.lawId);if(!l)return views.law();
-  var out=backBtn()+'<section class="card lw-c lw-dh" style="--tc:'+l.tc+'"><div class="lw-top">'+badge(l)+'<div><h2>'+l.name+'</h2><p class="lw-src">'+l.src+'</p></div></div><p class="lw-gist">'+l.gist+'</p><div class="lw-facts"><div><small>'+(l.kind==='hs'?'Mức cao nhất':'Nội dung')+'</small><b>'+l.max+'</b></div><div class="n"><small>Loại văn bản</small><b>'+(l.kind==='hs'?'Bộ luật Hình sự':'Văn bản liên quan')+'</b></div></div></section>';
+  var out=backBtn()+'<section class="card lw-c lw-dh" style="--tc:'+l.tc+'"><div class="lw-top">'+badge(l)+'<div><h2>'+l.name+'</h2><p class="lw-src">'+l.src+'</p></div></div><p class="lw-gist">'+l.gist+'</p><div class="lw-facts"><div><small>'+(l.kind==='hs'?'Mức cao nhất':'Nội dung')+'</small><b>'+l.max+'</b></div><div class="n"><small>Loại văn bản</small><b>'+(l.kind==='hs'?'Bộ luật Hình sự':'Văn bản liên quan')+'</b></div></div></section>'+authorityCard(l);
   if(l.acts&&l.acts.length)out+='<section class="card lw-c"><h3><i data-lucide="eye"></i>Hành vi thường gặp</h3><ul class="lw-ul">'+l.acts.map(function(a){return '<li>'+a+'</li>'}).join('')+'</ul></section>';
   if(l.tiers&&l.tiers.length)out+='<section class="card lw-c"><h3><i data-lucide="scale"></i>Khung hình phạt</h3>'+l.tiers.map(function(t){return '<div class="lw-tier" style="--tc:'+t.lv+'"><span class="lw-kb">'+t.k+'</span><div><span class="lw-p">'+t.p+'</span><span class="lw-w">'+t.w+'</span></div></div>'}).join('')+'</section>';
   if(l.points&&l.points.length)out+='<section class="card lw-c"><h3><i data-lucide="list-checks"></i>Nội dung chính</h3><ul class="lw-ul">'+l.points.map(function(a){return '<li>'+a+'</li>'}).join('')+'</ul></section>';
