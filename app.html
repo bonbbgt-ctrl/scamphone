@@ -2160,11 +2160,11 @@ document.addEventListener('input',e=>{if(e.target&&e.target.id==='fsRange')apply
     api.check=function(p){var c=_cache[p];if(c&&Date.now()-c.t<10000)return c.v;var v=_ac(p);_cache[p]={t:Date.now(),v:v};v.catch(function(){delete _cache[p]});return v};
     window.__stepsDone=false;window.__scanFinal='';
     views.loading=function(){var all=window.__stepsDone;if(all)return '';
-      return '<section class="ld-full" aria-live="polite" aria-label="Đang kiểm tra số"><i class="ld-blob b1"></i><i class="ld-blob b2"></i>'+
+      return '<section class="ld-full" aria-live="polite" aria-label="Đang phân tích số điện thoại"><i class="ld-blob b1"></i><i class="ld-blob b2"></i>'+
       '<div class="ld-stage"><span class="rw"></span><span class="rw"></span><span class="rw"></span>'+
       '<div class="ld-core'+(all?' ok':'')+'" id="ldRing" style="--p:'+(all?100:0)+'"><svg class="ld-arc" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" pathLength="100"/></svg>'+
       '<svg class="ld-sh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div></div>'+
-      '<div class="ld-txt"><div class="ld-lb">Đang kiểm tra số</div><div class="ld-num">'+(window.__scanNum||'')+'</div></div>'+
+      '<div class="ld-txt"><div class="ld-lb">ĐANG PHÂN TÍCH SỐ ĐIỆN THOẠI</div><div class="ld-num">'+(window.__scanNum||'')+'</div></div>'+
       '<div class="ld-seg" id="ldSeg">'+('<i'+(all?' class="d"':'')+'></i>').repeat(4)+'</div>'+
       '<div class="term-b" id="termB">'+(all?window.__scanFinal:'')+'</div></section>'};
     window.__runSteps=async function(p){
@@ -2175,13 +2175,13 @@ document.addEventListener('input',e=>{if(e.target&&e.target.id==='fsRange')apply
       var isG=(typeof GOV!=='undefined'&&GOV[p]);
       var getR=async function(){var r=await rp;return isG?r:shApply(r)};
       var steps=[
-        ['Đang truy xuất thông tin…',async function(){var r=await getR();return [isG?'Số của cơ quan nhà nước':r.reports?'Có '+nf(r.reports)+' báo cáo từ cộng đồng':'Chưa có báo cáo từ cộng đồng',r.reports?'warn':'muted']}],
-        ['Đang lấy thông tin nhà mạng…',async function(){var c=carrier(p);return ['Nhà mạng: '+c+(inf.country&&inf.country!=='Việt Nam'?' · '+inf.country:'')+(inf.type==='mobile'&&c!=='Không rõ'&&c!=='Giả mạo'?' (theo đầu số)':''),c==='Giả mạo'?'danger':c==='Không rõ'?'warn':'']}],
-        ['Đang kiểm tra mức độ nguy hiểm…',async function(){var r=await getR(),s=Math.max(r.score||0,inf.risk||0),l=lv(s);
+        ['Đang đối chiếu dữ liệu cộng đồng…',async function(){var r=await getR();return [isG?'Số điện thoại thuộc cơ quan nhà nước':r.reports?'Ghi nhận '+nf(r.reports)+' báo cáo từ cộng đồng':'Chưa ghi nhận báo cáo từ cộng đồng',r.reports?'warn':'muted']}],
+        ['Đang nhận diện thông tin nhà mạng…',async function(){var c=carrier(p);return ['Nhà mạng: '+c+(inf.country&&inf.country!=='Việt Nam'?' · '+inf.country:'')+(inf.type==='mobile'&&c!=='Không rõ'&&c!=='Giả mạo'?' (theo đầu số)':''),c==='Giả mạo'?'danger':c==='Không rõ'?'warn':'']}],
+        ['Đang đánh giá mức độ rủi ro…',async function(){var r=await getR(),s=Math.max(r.score||0,inf.risk||0),l=lv(s);
           if(isG)return ['Số chính thức','safe'];
           if(!r.reports&&!(inf.risk>0))return ['Chưa đủ dữ liệu để đánh giá','muted'];
           return ['Mức độ: '+(l==='danger'?'Lừa đảo':l==='warn'?'Nghi ngờ':'Ít rủi ro')+' ('+s+'/100)',l==='safe'?'muted':l]}],
-        ['Đang tổng hợp lại…',async function(){var r=await getR();return [isG?'Đã tổng hợp xong':r.reports?'Tổng hợp từ '+nf(r.reports)+' báo cáo, '+(r.comments||[]).length+' bình luận':'Không có báo cáo nào để đối chiếu','']}]
+        ['Đang hoàn tất phân tích…',async function(){var r=await getR();return [isG?'Đã xác nhận thông tin số điện thoại':r.reports?'Đã đối chiếu '+nf(r.reports)+' báo cáo và '+(r.comments||[]).length+' bình luận':'Không có báo cáo để đối chiếu','']}]
       ];
       B.innerHTML='<div class="tl run"><i class="tl-s">'+CK+'</i><span class="tl-t"></span></div>';
       var row=B.firstChild,t=row.querySelector('.tl-t');
