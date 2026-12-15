@@ -3336,26 +3336,22 @@ views.tips=function(){
 };
 views.law=function(){
   var hs=LAWS.filter(function(l){return l.kind==='hs'}),vb=LAWS.filter(function(l){return l.kind==='vb'});
-  return backBtn()+pg('scale','Pháp luật về lừa đảo','Tra cứu điều luật theo hành vi, đọc khung xử lý và xem nguồn văn bản chính thức.',1,[['landmark','Văn bản Việt Nam']])
-   +'<section class="lw-law-intro"><span class="lw-law-intro-ic"><i data-lucide="info"></i></span><div><b>Đọc đúng trước khi áp dụng</b><p>Một hành vi có thể liên quan nhiều quy định. Tội danh, điều khoản và mức xử lý phụ thuộc chứng cứ, lỗi, hậu quả, giá trị tài sản và kết luận của cơ quan có thẩm quyền. Các ví dụ dưới đây không tự động kết luận một số điện thoại hay cá nhân phạm tội.</p><p><b>Lưu ý chuyển tiếp:</b> tại ngày 15/12/2026, Bộ luật Hình sự 2015 (đã sửa đổi, bổ sung) vẫn được áp dụng đối với hành vi xảy ra trước 0 giờ ngày 01/03/2027. Bộ luật Hình sự số 36/2026/QH16 được áp dụng đối với hành vi từ thời điểm đó; quy định có lợi theo Nghị quyết 54/2026/QH16 được áp dụng theo điều khoản chuyển tiếp. Không lấy số điều hoặc khung hình phạt của Bộ luật 2026 thay trực tiếp cho các điều đang trình bày ở đây.</p></div></section>'
-   +'<a class="lw-sos" href="tel:113"><span class="lw-si"><i data-lucide="siren"></i></span><span><b>Đang gặp nguy hiểm hoặc bị đe dọa?</b><span class="s">Gọi 113 khi cần hỗ trợ khẩn cấp; nếu đã chuyển tiền, liên hệ ngân hàng ngay.</span></span><span class="lw-go">Gọi 113</span></a>'
-   +'<div class="lw-box-head"><span class="lw-head-ic"><i data-lucide="scan-search"></i></span><div><b>Tra cứu nhanh theo hành vi</b><small>Chọn tình huống gần nhất để mở điều luật liên quan</small></div></div>'
-   +'<section class="lw-action-panel"><div class="lw-action-grid">'+QUICK.map(function(q){return '<button type="button" class="lw-action" data-law="'+q[3]+'"><span class="lw-action-ic"><i data-lucide="'+q[0]+'"></i></span><span><b>'+q[1]+'</b><small>Tham khảo '+q[2]+'</small></span><i class="lw-action-arr" data-lucide="chevron-right"></i></button>'}).join('')+'</div></section>'
-   +'<div class="lw-h"><h2><i data-lucide="gavel"></i> Bộ luật Hình sự</h2><span>'+hs.length+' nhóm quy định</span></div><section class="card lw-grp">'+hs.map(liRow).join('')+'</section>'
-   +'<div class="lw-h"><h2><i data-lucide="landmark"></i> Văn bản liên quan</h2><span>'+vb.length+' văn bản</span></div><section class="card lw-grp">'+vb.map(liRow).join('')+'</section>'
-   +'<section class="card lw-source-box"><div class="lw-box-head"><span class="lw-head-ic"><i data-lucide="book-open-check"></i></span><div><b>Tra cứu văn bản gốc</b><small>Nguồn chính thức để đối chiếu nội dung và hiệu lực</small></div></div>'
+  return backBtn()
+   +pg('scale','Pháp luật về lừa đảo','Tra cứu quy định liên quan và mức xử lý theo từng hành vi.',1,[])
+   +'<section class="lw-reading-note"><i data-lucide="info"></i><span>Thông tin tham khảo, không phải kết luận một cá nhân phạm tội. Việc áp dụng điều luật phụ thuộc hành vi, chứng cứ và kết luận của cơ quan có thẩm quyền.</span></section>'
+   +'<a class="lw-sos" href="tel:113"><span class="lw-si"><i data-lucide="siren"></i></span><span><b>Cần hỗ trợ khẩn cấp?</b><span class="s">Gọi 113; nếu đã chuyển tiền, liên hệ ngân hàng ngay.</span></span><span class="lw-go">Gọi 113</span></a>'
+   +'<div class="lw-h"><h2><i data-lucide="scan-search"></i> Tra cứu theo hành vi</h2><span>Chọn tình huống</span></div>'
+   +'<section class="lw-action-panel"><div class="lw-action-grid">'+QUICK.map(function(q){return '<button type="button" class="lw-action" data-law="'+q[3]+'"><span class="lw-action-ic"><i data-lucide="'+q[0]+'"></i></span><span><b>'+q[1]+'</b><small>Điều '+(law(q[3])?law(q[3]).no:'liên quan')+'</small></span><i class="lw-action-arr" data-lucide="chevron-right"></i></button>'}).join('')+'</div></section>'
+   +'<div class="lw-h"><h2><i data-lucide="gavel"></i> Bộ luật Hình sự</h2><span>'+hs.length+' điều luật</span></div><section class="card lw-grp">'+hs.map(liRow).join('')+'</section>'
+   +'<details class="lw-index lw-law-sources"><summary><i data-lucide="book-open-check"></i><span>Văn bản pháp luật gốc và văn bản liên quan</span><small>'+vb.length+' văn bản + nguồn đối chiếu</small></summary><div class="lw-law-source-list">'
+   +vb.map(liRow).join('')
    +lawSourceCard('135','Văn bản hợp nhất 135/VBHN-VPQH năm 2025 – Bộ luật Hình sự','Bản hợp nhất do Văn phòng Quốc hội công bố trên Công báo','https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/9/46165/58894-1-20251357-1358135-vbhn-vpqh.pdf','Văn phòng Quốc hội')
    +lawSourceCard('86','Luật 86/2025/QH15 sửa đổi, bổ sung Bộ luật Hình sự','Hiệu lực 01/07/2025','https://vanban.chinhphu.vn/?docid=214583&pageid=27160','Quốc hội')
-   +lawSourceCard('340','Nghị định 340/2025/NĐ-CP','Xử phạt vi phạm hành chính lĩnh vực tiền tệ và ngân hàng · hiệu lực 09/02/2026','https://vanban.chinhphu.vn/?classid=1&docid=216349&orggroupid=2&pageid=27160','Chính phủ')
-   +lawSourceCard('91','Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15','Hiệu lực 01/01/2026','https://vanban.chinhphu.vn/?docid=214590&pageid=27160','Quốc hội')
-   +lawSourceCard('356','Nghị định 356/2025/NĐ-CP','Hướng dẫn thi hành Luật Bảo vệ dữ liệu cá nhân','https://vanban.chinhphu.vn/?docid=216387&pageid=27160','Chính phủ')
-   +lawSourceCard('330','Nghị định 330/2026/NĐ-CP','Xử phạt trong lĩnh vực an ninh mạng và bảo vệ dữ liệu cá nhân · hiệu lực 19/08/2026','https://vanban.chinhphu.vn/?classid=1&docid=219266&pageid=27160&typegroupid=4','Chính phủ')
-   +lawSourceCard('363','Nghị định 363/2026/NĐ-CP','Xử phạt vi phạm hành chính trong lĩnh vực dữ liệu · hiệu lực 11/11/2026','https://vanban.chinhphu.vn/?classid=0&docid=219598&pageid=27160','Chính phủ')
-   +lawSourceCard('54','Nghị quyết 54/2026/QH16','Thi hành Bộ luật Hình sự 36/2026/QH16 · hiệu lực 03/12/2026; quy định mốc áp dụng từ 01/03/2027 và điều khoản chuyển tiếp','https://vanban.chinhphu.vn/?classid=1&docid=220518&orggroupid=1&pageid=27160','Quốc hội')
-   +'</section>'
-   +'<div class="lw-h"><h2><i data-lucide="life-buoy"></i> Nếu đã bị lừa, hãy làm theo thứ tự</h2></div>'
-   +'<section class="card lw-c"><ol class="lw-steps">'+HELP.map(function(h,i){return '<li><i>'+(i+1)+'</i><div><b>'+h[0]+'</b><p>'+h[1]+'</p></div></li>'}).join('')+'</ol></section>'
-   +'<div class="lw-policy-links"><button class="btn btn-ghost" type="button" data-go="terms">Điều khoản sử dụng</button><button class="btn btn-ghost" type="button" data-go="privacy">Chính sách bảo mật</button></div>'+DISC;
+   +lawSourceCard('54','Nghị quyết 54/2026/QH16','Quy định chuyển tiếp và mốc áp dụng Bộ luật Hình sự 2026','https://vanban.chinhphu.vn/?classid=1&docid=220518&orggroupid=1&pageid=27160','Quốc hội')
+   +'</div></details>'
+   +'<section class="lw-reading-note"><i data-lucide="calendar-clock"></i><span><b>Lưu ý hiệu lực:</b> tại ngày 15/12/2026, Bộ luật Hình sự 2015 (đã sửa đổi, bổ sung) tiếp tục áp dụng với hành vi trước 01/03/2027. Bộ luật 36/2026/QH16 áp dụng từ mốc này; quy định có lợi được xử lý theo Nghị quyết 54/2026/QH16.</span></section>'
+   +'<div class="lw-policy-links"><button class="btn btn-ghost" type="button" data-go="tips"><i data-lucide="lightbulb"></i>Mẹo phòng tránh</button><button class="btn btn-ghost" type="button" data-go="terms"><i data-lucide="file-text"></i>Điều khoản</button><button class="btn btn-ghost" type="button" data-go="privacy"><i data-lucide="shield-check"></i>Bảo mật</button></div>'
+   +'<p class="lw-law-disclaimer">Nội dung được tổng hợp để tham khảo; cần đối chiếu văn bản gốc và tình tiết cụ thể trước khi áp dụng.</p>';
 };
 views.lawDetail=function(){
   var l=law(state.lawId);if(!l)return views.law();
