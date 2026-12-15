@@ -953,7 +953,7 @@ function renderUnFiles(){const el=$('#unFiles');if(!el)return;const kb=n=>n>1048
   const t=$('#unDropTxt');if(t)t.textContent=state.unFiles.length?`Thêm tệp (${state.unFiles.length}/3)`:'Tải lên ảnh hoặc PDF minh chứng';icons()}
 const views = {
   async home(){
-    const st=await api.stats();
+    const [st,latest]=await Promise.all([api.stats(),api.latest()]);
     return `
     <section class="h6">
       <span class="h6-badge"><i data-lucide="shield-check"></i>${nf(st.reports)} báo cáo từ cộng đồng</span>
@@ -976,12 +976,12 @@ const views = {
         <div><b>${nf(state.blocked.length)}</b><span>Đã chặn</span></div>
       </div>
     </section>
-    ${homeBanner()}${homeHot()}
+    ${homeBanner()}${homeHot(latest)}
     ${homeTools()}
     ${homeRecent()}
     <section class="card">
       <div class="sec-h"><h2>Mới bị báo cáo</h2><button class="link" data-go="feed">Xem tất cả</button></div>
-      <div class="list" id="miniFeed">${'<div class="row"><div class="skel" style="width:100%"></div></div>'.repeat(3)}</div>
+      <div class="list" id="miniFeed">${feedRows(latest.slice(0,4))}</div>
     </section>
     ${homeTips()}`;
   },
@@ -1342,7 +1342,7 @@ async function go(name,opts={}){
   $('#main').innerHTML=`<div class="view">${html}</div>`;
   icons(); fitKV(); window.scrollTo({top:0,behavior:'instant'});
   if(name==='report'){rpFiles();rpUpdate()}
-  if(name==='home'){api.latest().then(l=>{const el=$('#miniFeed');if(el){el.innerHTML=feedRows(l.slice(0,4));icons()}})}
+
   if(history.replaceState&&['home','feed','report','history','me'].includes(name)){try{history.replaceState(null,'','#'+name)}catch(e){}}
 }
 async function check(raw){
@@ -1429,7 +1429,7 @@ document.addEventListener('click',function(e){
   if(m){var s=m.closest('.trn');s.classList.toggle('w',m.dataset.trM==='w');s.querySelectorAll('[data-tr-m]').forEach(function(b){b.setAttribute('aria-pressed',String(b===m))});return}
   var r=e.target.closest&&e.target.closest('[data-tr]');if(r)openTrend(r.dataset.tr)});
 function sheetH(title,html){const bg=document.createElement('div');bg.className='sheet-bg';bg.innerHTML=`<div class="sheet" role="dialog" aria-label="${esc(title)}"><div class="grab"></div><b style="font-size:calc(16px*var(--fs,1))">${esc(title)}</b><div class="tool-body">${html}</div><button class="btn btn-p" style="width:100%;margin-top:14px" data-close>Đóng</button></div>`;bg.onclick=e=>{if(e.target===bg||e.target.closest('[data-close]')){bg.remove();refreshSafety()}};document.body.appendChild(bg);icons();return bg}
-function homeHot(){const f=shFeed();const x=f.find(i=>i.lv==='danger');if(!x)return '';
+function homeHot(list=[]){const x=list.find(i=>i.lv==='danger');if(!x||!CATS[x.cat])return '';
   const when=/^\d/.test(x.t)?x.t+' trước':x.t;
   return `<button class="hn" data-check="${x.p}"><span class="hn-ic">${catIco(x.cat,CATS[x.cat].icon)}<i></i></span><span class="hn-t"><small>Cảnh báo nóng · ${x.a}</small><b>${fmt(x.p)}</b><span>${CATS[x.cat].label}</span></span><span class="hn-r"><em>${when}</em><i data-lucide="chevron-right"></i></span></button>`}
 const SP_STY={'Chiêu mới':['sparkles','#8b5cf6'],'Ngân hàng':['landmark','#e0453a'],'Việc làm':['briefcase','#3b82f6'],'Đầu tư':['trending-up','#0ea5a4'],'Giao hàng':['package','#d98a0b'],'Công an':['shield-alert','#c2261d'],'Cập nhật':['bell-ring','#0b6e5f']};
