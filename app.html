@@ -3113,8 +3113,8 @@ var LAWS=[
   gist:'Dùng mạng, điện thoại, ứng dụng, phần mềm để chiếm đoạt tài sản khi hành vi không thuộc tội trộm cắp hay lừa đảo (Điều 173, 174).',
   acts:['Gửi tin nhắn, đường link, mã QR giả để lấy mã OTP rồi rút tiền trong tài khoản.','Chiếm tài khoản mạng xã hội, nhắn tin mạo danh chủ tài khoản để vay tiền.','Cài ứng dụng giả, mã độc để điều khiển điện thoại và chuyển tiền.','Viết phần mềm lừa đảo, bán hoặc cho thuê công cụ để người khác dùng chiếm đoạt tài sản có thể bị xử lý đồng phạm.'],
   tiers:[
-   {k:'Khoản 1',lv:T1,w:'Chiếm đoạt từ 2 triệu đến dưới 50 triệu đồng hoặc thuộc một số trường hợp luật định.',p:'Cải tạo không giam giữ đến 3 năm hoặc tù từ 6 tháng đến 3 năm'},
-   {k:'Khoản 2',lv:T2,w:'Có tổ chức, tái phạm nguy hiểm, hoặc chiếm đoạt từ 50 triệu đến dưới 200 triệu đồng, cùng một số tình tiết khác.',p:'Tù từ 2 năm đến 7 năm'},
+   {k:'Khoản 1',lv:T1,w:'Sử dụng trái phép thông tin tài khoản/thẻ ngân hàng; làm hoặc dùng thẻ giả; truy cập trái phép tài khoản; lừa đảo trong thương mại điện tử, thanh toán điện tử, huy động vốn hoặc giao dịch chứng khoán qua mạng; hoặc thiết lập, cung cấp trái phép dịch vụ viễn thông, internet để chiếm đoạt. Khoản này không đặt ngưỡng 2 triệu đồng như Điều 174.',p:'Cải tạo không giam giữ đến 3 năm hoặc tù từ 6 tháng đến 3 năm'},
+   {k:'Khoản 2',lv:T2,w:'Có tổ chức, phạm tội 2 lần trở lên, có tính chất chuyên nghiệp, tái phạm nguy hiểm; hoặc đạt ngưỡng 50–dưới 200 triệu đồng, thiệt hại 50–dưới 300 triệu đồng hay số lượng thẻ giả theo luật định.',p:'Tù từ 2 năm đến 7 năm'},
    {k:'Khoản 3',lv:T3,w:'Chiếm đoạt từ 200 triệu đến dưới 500 triệu đồng.',p:'Tù từ 7 năm đến 15 năm'},
    {k:'Khoản 4',lv:T4,w:'Chiếm đoạt từ 500 triệu đồng trở lên.',p:'Tù từ 12 năm đến 20 năm'}],
   extra:'Hình phạt bổ sung: người phạm tội còn có thể bị phạt tiền, cấm đảm nhiệm chức vụ, cấm hành nghề hoặc làm công việc nhất định, tịch thu tài sản.',
@@ -3123,13 +3123,16 @@ var LAWS=[
   rel:['174','291']},
 
  {id:'291',kind:'hs',no:'291',st:'Mua bán, thu thập thông tin tài khoản ngân hàng',name:'Tội thu thập, tàng trữ, trao đổi, mua bán, công khai hóa trái phép thông tin về tài khoản ngân hàng',src:'Bộ luật Hình sự 2015 (sửa đổi, bổ sung 2017, 2025), Điều 291',
-  tc:T3,max:'Phạt tù theo số lượng, thiệt hại',
-  gist:'Thu gom, mua bán, trao đổi hoặc tung ra thông tin tài khoản ngân hàng của người khác khi chưa được phép.',
-  acts:['Tuyển người mở hộ, cho thuê hoặc bán tài khoản ngân hàng cho đường dây lừa đảo, đánh bạc.','Mua bán danh sách tài khoản, thông tin thẻ, dữ liệu đăng nhập ngân hàng.','Đăng công khai thông tin tài khoản của người khác trên mạng xã hội, nhóm chat.'],
-  tiers:[],
-  points:['Có nhiều khung hình phạt, từ phạt tiền hoặc cải tạo không giam giữ đến tù có thời hạn.','Mức xử lý tăng theo số lượng tài khoản, số thông tin bị thu thập, số lợi bất chính và thiệt hại gây ra.','Có tổ chức, hoặc tái phạm nguy hiểm là tình tiết tăng nặng.'],
-  extra:'Hình phạt bổ sung: người phạm tội còn có thể bị phạt tiền, cấm đảm nhiệm chức vụ, cấm hành nghề hoặc làm công việc nhất định.',
-  age:'Từ đủ 16 tuổi chịu trách nhiệm hình sự.',
+  tc:T3,max:'Đến 7 năm tù',
+  gist:'Thu thập, tàng trữ, trao đổi, mua bán hoặc công khai trái phép thông tin về tài khoản ngân hàng của người khác; luật định lượng theo số tài khoản hoặc khoản thu lợi bất chính.',
+  acts:['Thu thập hoặc mua bán thông tin về tài khoản ngân hàng của người khác trái phép.','Trao đổi, lưu giữ hoặc công khai trái phép dữ liệu tài khoản ngân hàng.','Tổ chức đường dây thu gom dữ liệu tài khoản để bán, trao đổi hoặc khai thác trái phép.'],
+  tiers:[
+   {k:'Khoản 1',lv:T1,w:'Từ 20 đến dưới 50 tài khoản hoặc thu lợi bất chính từ 20 triệu đến dưới 50 triệu đồng.',p:'Phạt tiền 20–100 triệu đồng hoặc cải tạo không giam giữ đến 3 năm'},
+   {k:'Khoản 2',lv:T2,w:'Từ 50 đến dưới 200 tài khoản; hoặc có tổ chức, chuyên nghiệp, tái phạm nguy hiểm; hoặc thu lợi bất chính từ 50 triệu đến dưới 200 triệu đồng.',p:'Phạt tiền 100–200 triệu đồng hoặc tù từ 3 tháng đến 2 năm'},
+   {k:'Khoản 3',lv:T3,w:'Từ 200 tài khoản trở lên hoặc thu lợi bất chính từ 200 triệu đồng trở lên.',p:'Phạt tiền 200–500 triệu đồng hoặc tù từ 2 năm đến 7 năm'}],
+  points:['Ngưỡng định lượng được tính theo số tài khoản hoặc khoản thu lợi bất chính; không phải cứ có một tài khoản bị lộ là tự động cấu thành tội này.','Cần phân biệt hành vi mua bán thông tin tài khoản với hành vi mua bán, cho thuê chính tài khoản thanh toán; hai nhóm hành vi có thể chịu quy định pháp luật khác nhau.'],
+  extra:'Hình phạt bổ sung: có thể bị phạt tiền từ 10–50 triệu đồng, cấm đảm nhiệm chức vụ, cấm hành nghề hoặc làm công việc nhất định từ 1–5 năm, hoặc tịch thu một phần/toàn bộ tài sản.',
+  age:'Việc xác định tuổi chịu trách nhiệm hình sự phải căn cứ Điều 12 Bộ luật Hình sự và loại tội phạm cụ thể; không suy ra chỉ từ tên điều luật.',
   tip:'Cho thuê, cho mượn hoặc bán tài khoản của chính mình cũng bị xử phạt hành chính, và có thể bị xem xét trách nhiệm hình sự nếu tài khoản dùng để nhận tiền lừa đảo hoặc rửa tiền.',
   rel:['nd340','324']},
 
@@ -3323,6 +3326,7 @@ views.law=function(){
    +'<section class="lw-tip-grid">'+lawTip('scale','Hình sự không đồng nghĩa với cảnh báo cộng đồng','Muốn xử lý hình sự phải có căn cứ về hành vi phạm tội, lỗi, chủ thể và các yếu tố cấu thành theo luật; không thể chỉ dựa vào lượt báo cáo hoặc điểm rủi ro.','warn')+lawTip('wallet','Tách bạch xử phạt hành chính và hình sự','Một hành vi có thể bị xử phạt hành chính hoặc bị truy cứu hình sự tùy điều kiện luật định; không tự cộng gộp các mức phạt của nhiều văn bản.')+'</section>'
    +'<div class="lw-h"><h2><i data-lucide="landmark"></i> Văn bản liên quan</h2><span>'+vb.length+' văn bản</span></div><section class="card lw-grp">'+vb.map(liRow).join('')+'</section>'
    +'<section class="card lw-source-box"><div class="lw-box-head"><span class="lw-head-ic"><i data-lucide="book-open-check"></i></span><div><b>Tra cứu văn bản gốc</b><small>Nguồn chính thức để đối chiếu nội dung và hiệu lực</small></div></div>'
+   +lawSourceCard('135','Văn bản hợp nhất 135/VBHN-VPQH năm 2025 – Bộ luật Hình sự','Bản hợp nhất do Văn phòng Quốc hội công bố trên Công báo','https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/9/46165/58894-1-20251357-1358135-vbhn-vpqh.pdf','Văn phòng Quốc hội')
    +lawSourceCard('86','Luật 86/2025/QH15 sửa đổi, bổ sung Bộ luật Hình sự','Hiệu lực 01/07/2025','https://vanban.chinhphu.vn/?docid=214583&pageid=27160','Quốc hội')
    +lawSourceCard('340','Nghị định 340/2025/NĐ-CP','Xử phạt vi phạm hành chính lĩnh vực tiền tệ và ngân hàng · hiệu lực 09/02/2026','https://vanban.chinhphu.vn/?classid=1&docid=216349&orggroupid=2&pageid=27160','Chính phủ')
    +lawSourceCard('91','Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15','Hiệu lực 01/01/2026','https://vanban.chinhphu.vn/?docid=214590&pageid=27160','Quốc hội')
