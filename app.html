@@ -4179,8 +4179,8 @@ function lawBlockHeading(icon,title,desc){
 views.lawDetail=function(){
   var l=law(state.lawId);if(!l)return views.law();
   var out=backBtn()+'<section class="card lw-c lw-dh" style="--tc:'+l.tc+'">'
-    +'<div class="lw-detail-kicker"><span class="lw-detail-kicker-icon"><i data-lucide="book-open-check"></i></span><span>CẨM NANG PHÁP LUẬT</span><span class="lw-detail-kicker-line"></span><span class="lw-detail-kicker-type">'+(l.kind==='hs'?'QUY Đ ĐỊNH HÌNH SỰ':'QUY ĐỊNH PHÁP LUẬT')+'</span></div>'
-    +'<div class="lw-top">'+badge(l)+'<div class="lw-title-copy"><h2>'+l.name+'</h2><p class="lw-src"><i data-lucide="book-mark"></i>'+l.src+'</p></div></div>'
+    +'<div class="lw-detail-kicker"><span class="lw-detail-kicker-icon"><i data-lucide="book-open-check"></i></span><span>CẨM NANG PHÁP LUẬT</span><span class="lw-detail-kicker-line"></span><span class="lw-detail-kicker-type">'+(l.kind==='hs'?'QUY ĐỊNH HÌNH SỰ':'QUY ĐỊNH PHÁP LUẬT')+'</span></div>'
+    +'<div class="lw-top">'+badge(l)+'<div class="lw-title-copy"><h2>'+l.name+'</h2><p class="lw-src"><i data-lucide="bookmark"></i>'+l.src+'</p></div></div>'
     +'<div class="lw-gist"><span class="lw-gist-icon"><i data-lucide="info"></i></span><div class="lw-gist-copy"><span class="lw-gist-label">TÓM TẮT QUY ĐỊNH</span><p>'+l.gist+'</p></div></div>'
     +'<div class="lw-facts"><div><small><i data-lucide="gavel"></i>'+(l.kind==='hs'?'Mức xử lý cao nhất':'Nội dung chính')+'</small><b>'+l.max+'</b></div>'
     +'<div><small><i data-lucide="book-text"></i>Loại văn bản</small><b>'+(l.kind==='hs'?'Bộ luật Hình sự':'Văn bản liên quan')+'</b></div></div></section>'+authorityCard(l);
