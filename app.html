@@ -790,11 +790,7 @@ function hashNum(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 /* ===== Kho dùng chung với trang Admin (localStorage 'cs_shared') ===== */
 const SH={get(){try{return JSON.parse(localStorage.getItem('cs_shared'))||{}}catch(e){return{}}},set(d){try{localStorage.setItem('cs_shared',JSON.stringify(d));try{window.BroadcastChannel&&new BroadcastChannel('cs').postMessage(1)}catch(e){}}catch(e){}},push(k,o){const d=this.get();(d[k]=d[k]||[]).unshift(o);this.set(d)}};
-function shApply(r){const d=SH.get(),o=(d.ph||[]).find(x=>x.p===r.phone),hide=new Set([...(d.cm||[]).filter(c=>c.hid).map(c=>c.c),...(d.hide||[])]);
-  r.comments=(r.comments||[]).filter(c=>!hide.has(c.c));
-  (d.cm||[]).filter(c=>c.p===r.phone&&!c.hid&&!c.fl&&c.src!=='app'&&!r.comments.some(x=>x.c===c.c)).forEach(c=>r.comments.push({u:c.u,t:'Gần đây',c:c.c,l:0,k:c.k}));
-  if(o){r.score=o.wl?0:o.s;r.reports=o.n;if(!r.cat||!Object.keys(r.cat).length)r.cat=o.n?{[o.cat]:o.n}:{}}
-  return r}
+function shApply(r){return r}
 function shFeed(){const d=SH.get(),pin=(d.ph||[]).filter(p=>p.pin&&!p.wl).map(p=>({p:p.p,cat:p.cat,t:'Ghim',a:'Cảnh báo nóng',lv:p.s>=70?'danger':'warn'})),ok=(d.rep||[]).filter(r=>r.st==='ok').slice(0,6).map(r=>({p:r.p,cat:r.cat,t:'Mới duyệt',a:r.a,lv:'danger'})),seen=new Set();
   return [...pin,...ok,...MOCK_FEED].filter(f=>!seen.has(f.p)&&seen.add(f.p))}
 function shTips(){const t=SH.get().tips;if(t&&t.length)TIPS.splice(0,TIPS.length,...t.map(x=>({tag:x.tag||'Cập nhật',h:x.h,p:x.p})))}
@@ -1275,7 +1271,6 @@ function cmList(r){const all=cmAll(r),show=cmUi.all?all:all.slice(0,CM_SHOW);
   return `<div class="cm-list">${show.map(cmItem).join('')}</div>`+(all.length>CM_SHOW?`<button class="cm-more" data-cm="more">${cmUi.all?'Thu gọn':'Xem thêm '+(all.length-CM_SHOW)+' bình luận'}<i data-lucide="${cmUi.all?'chevron-up':'chevron-down'}"></i></button>`:'')}
 function reportDetailBlock(r){
   const list=Array.isArray(r.reportsList)?r.reportsList:[];
-  const count=Number(r.reports)||list.length;
   if(!list.length)return `<section class="card"><div class="sec-h"><h2>Nội dung báo cáo đã duyệt</h2><span class="muted mini">0 báo cáo</span></div><div class="empty"><i data-lucide="file-search"></i>Chưa có nội dung báo cáo nào được duyệt cho số này.</div></section>`;
   return `<section class="card report-detail-card">
     <div class="sec-h"><h2>Nội dung báo cáo đã duyệt</h2><span class="pill safe">${list.length} báo cáo</span></div>
